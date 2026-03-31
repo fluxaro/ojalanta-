@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   FiArrowRight, FiShield, FiTruck, FiRefreshCw, FiStar,
-  FiChevronRight, FiCheck, FiShoppingBag
+  FiChevronRight
 } from 'react-icons/fi';
 import {
   MdOutlineElectricBolt, MdOutlineCheckroom, MdOutlineWeekend,
@@ -55,77 +55,92 @@ export default function HomePage() {
       <SharedNav />
 
       {/* ── HERO ──────────────────────────────────────────────────────────── */}
-      <section className="relative pt-16 min-h-[92vh] flex flex-col items-center justify-center overflow-hidden">
+      <section className="pt-16 bg-white">
 
-        {/* Background image */}
-        <img
-          src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1800&h=1000&fit=crop&auto=format&q=90"
-          alt="Nigerian marketplace"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+        {/* Main hero — full width, no side padding */}
+        <div className="relative h-[88vh] min-h-[600px] max-h-[900px] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=2000&h=1100&fit=crop&auto=format&q=90"
+            alt="Vibrant local market"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/40 to-black/70" />
 
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black/85" />
-
-        {/* Content — fully centred */}
-        <div className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl mx-auto">
-
-          {/* Pill badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-sm text-white/90 text-xs font-bold uppercase tracking-widest mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Local First Marketplace
-          </div>
-
-          {/* Headline */}
-          <h1 className="text-[48px] sm:text-[64px] md:text-[80px] font-extrabold text-white leading-[1.0] tracking-tight mb-6">
-            Buy From<br />
-            <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
-              Trusted Local
-            </span>
-            <br />Vendors
-          </h1>
-
-          {/* Subtext */}
-          <p className="text-white/65 text-base md:text-lg leading-relaxed mb-10 max-w-xl">
-            A curated marketplace where quality meets community. Shop directly from
-            verified independent sellers — no middlemen, real people behind every store.
-          </p>
-
-          {/* CTAs */}
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-14">
+          {/* Centred content */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6">
+            <p className="text-white/65 text-xs font-bold uppercase tracking-[0.3em] mb-5">Local First Marketplace</p>
+            <h1 className="text-[44px] sm:text-[64px] md:text-[84px] font-extrabold text-white leading-[1.02] tracking-tight mb-5 drop-shadow-xl max-w-4xl">
+              Buy From Trusted<br />Local Vendors
+            </h1>
+            <p className="text-white/65 text-sm md:text-base leading-relaxed mb-10 max-w-lg">
+              Discover quality products that reflect your style and make everyday shopping enjoyable.
+            </p>
             <Link to="/search">
-              <button className="flex items-center gap-2 px-8 py-4 bg-emerald-400 text-gray-900 rounded-full text-sm font-extrabold hover:bg-emerald-300 transition-all shadow-xl shadow-emerald-900/40 hover:scale-[1.03] active:scale-[0.98]">
-                <FiShoppingBag size={16} /> Shop Now
-              </button>
-            </Link>
-            <Link to="/login">
-              <button className="px-8 py-4 bg-white/10 border border-white/30 backdrop-blur-sm text-white rounded-full text-sm font-bold hover:bg-white/20 transition-all hover:scale-[1.03] active:scale-[0.98]">
-                Become a Vendor
+              <button className="inline-flex items-center gap-3 px-10 py-4 bg-white text-gray-900 rounded-full text-sm font-extrabold hover:bg-gray-100 transition-all shadow-2xl hover:scale-[1.03] active:scale-[0.97] tracking-widest">
+                EXPLORE PRODUCTS
+                <span className="w-8 h-8 rounded-full bg-gray-900 flex items-center justify-center shrink-0">
+                  <FiArrowRight size={15} className="text-white" />
+                </span>
               </button>
             </Link>
           </div>
 
-          {/* Stats row */}
-          <div className="flex flex-wrap items-center justify-center gap-8">
-            {[
-              { n: '50K+',   l: 'Products'    },
-              { n: '2,400+', l: 'Vendors'     },
-              { n: '180K+',  l: 'Happy Buyers' },
-              { n: '4.8★',   l: 'Avg Rating'  },
-            ].map((s, i) => (
-              <div key={s.l} className="flex items-center gap-8">
-                {i > 0 && <span className="w-px h-8 bg-white/15 hidden sm:block" />}
-                <div className="text-center">
-                  <p className="text-2xl font-extrabold text-white">{s.n}</p>
-                  <p className="text-xs text-white/45 mt-0.5 font-medium">{s.l}</p>
+          {/* Stats pinned to bottom */}
+          <div className="absolute bottom-0 left-0 right-0 pb-8 pt-20 bg-gradient-to-t from-black/75 to-transparent">
+            <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-2">
+              {[
+                { n: '50K+',   l: 'Products'    },
+                { n: '2,400+', l: 'Vendors'     },
+                { n: '180K+',  l: 'Happy Buyers' },
+                { n: '4.8★',   l: 'Avg Rating'  },
+              ].map((s, i) => (
+                <div key={s.l} className="flex items-center gap-12">
+                  {i > 0 && <span className="w-px h-6 bg-white/20 hidden sm:block" />}
+                  <div className="text-center">
+                    <p className="text-xl font-extrabold text-white">{s.n}</p>
+                    <p className="text-[11px] text-white/50 mt-0.5">{s.l}</p>
+                  </div>
                 </div>
-              </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Sub-cards — padded container */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+          <div className="grid grid-cols-2 gap-4">
+            {[
+              {
+                label: 'New Arrivals',
+                sub: 'Fresh drops this week',
+                img: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&h=500&fit=crop&auto=format&q=85',
+                to: '/search',
+              },
+              {
+                label: 'Explore the Market',
+                sub: 'Browse all categories',
+                img: 'https://images.unsplash.com/photo-1519996529931-28324d5a630e?w=800&h=500&fit=crop&auto=format&q=85',
+                to: '/category/1',
+              },
+            ].map(card => (
+              <Link key={card.label} to={card.to}>
+                <div className="relative rounded-2xl overflow-hidden h-[220px] sm:h-[260px] group">
+                  <img
+                    src={card.img}
+                    alt={card.label}
+                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent" />
+                  <div className="absolute bottom-5 left-5">
+                    <p className="text-white font-extrabold text-xl leading-tight">{card.label}</p>
+                    <p className="text-white/65 text-xs mt-1">{card.sub}</p>
+                  </div>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
 
-        {/* Bottom fade into white */}
-        <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white to-transparent" />
       </section>
 
       {/* ── TRUST BAR ─────────────────────────────────────────────────────── */}
@@ -185,37 +200,50 @@ export default function HomePage() {
       {/* ── FEATURED VENDORS ──────────────────────────────────────────────── */}
       <section className="py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <SectionHeader eyebrow="Trusted sellers" title="Featured vendors" href="/vendor/1" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <SectionHeader eyebrow="Trusted sellers" title="Featured vendors" href="/vendors" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {vendors.slice(0, 3).map(v => (
               <Link key={v.id} to={`/vendor/${v.id}`}>
-                <div className="group rounded-xl overflow-hidden border border-gray-100 hover:border-gray-200 hover:shadow-md transition-all duration-200 bg-white">
-                  <div className="relative h-44 overflow-hidden bg-gray-100">
-                    <img src={v.image} alt={v.name}
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-400" />
+                <div className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-indigo-200 hover:shadow-xl transition-all duration-250">
+
+                  {/* Banner */}
+                  <div className="relative h-36 overflow-hidden bg-gray-100">
+                    <img
+                      src={v.cover || v.image}
+                      alt={v.name}
+                      className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
                     {v.verified && (
-                      <span className="absolute top-3 left-3 flex items-center gap-1 px-2 py-1 rounded-md bg-white/90 text-[11px] font-semibold text-emerald-700">
-                        <FiShield size={11} /> Verified
+                      <span className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500 text-[10px] font-bold text-white shadow">
+                        <FiShield size={10} /> Verified
                       </span>
                     )}
                   </div>
-                  <div className="p-4">
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <div>
-                        <h3 className="font-semibold text-gray-900 text-sm">
-                          {v.name}
-                        </h3>
-                        <div className="flex items-center gap-1 mt-0.5">
-                          <FiStar size={11} className="text-amber-400 fill-amber-400" />
-                          <span className="text-xs text-gray-600 font-medium">{v.rating}</span>
-                          <span className="text-xs text-gray-400">· {v.sales.toLocaleString()} sales</span>
-                        </div>
+
+                  {/* Body */}
+                  <div className="p-5">
+                    {/* Logo overlapping banner */}
+                    <div className="flex items-center justify-between -mt-10 mb-4">
+                      <div className="w-16 h-16 rounded-2xl bg-white border-[3px] border-white shadow-lg flex items-center justify-center text-[#000666] font-black text-xl ring-1 ring-gray-100">
+                        {v.avatar}
                       </div>
-                      <span className="shrink-0 flex items-center gap-1 text-xs font-medium text-[#000666]">
-                        Visit <FiChevronRight size={13} />
+                      <span className="flex items-center gap-1 text-xs font-bold text-[#000666] bg-indigo-50 px-3 py-1.5 rounded-full group-hover:bg-[#000666] group-hover:text-white transition-colors">
+                        Visit Store <FiChevronRight size={11} />
                       </span>
                     </div>
-                    <p className="text-xs text-gray-500 leading-relaxed clamp-2">{v.description}</p>
+
+                    <h3 className="font-extrabold text-gray-900 text-base mb-1">{v.name}</h3>
+                    <p className="text-xs text-gray-500 leading-relaxed clamp-2 mb-4">{v.description}</p>
+
+                    <div className="flex items-center gap-4 pt-3 border-t border-gray-100">
+                      <div className="flex items-center gap-1">
+                        <FiStar size={12} className="text-amber-400 fill-amber-400" />
+                        <span className="text-xs font-bold text-gray-800">{v.rating}</span>
+                      </div>
+                      <span className="text-xs text-gray-400">{v.products} products</span>
+                      <span className="text-xs text-gray-400 ml-auto">{v.sales.toLocaleString()} sales</span>
+                    </div>
                   </div>
                 </div>
               </Link>

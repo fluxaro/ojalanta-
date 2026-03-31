@@ -6,7 +6,7 @@ import { useCart } from '../context/CartContext';
 const navLinks = [
   { label: 'Shop', to: '/search' },
   { label: 'Categories', to: '/category/1' },
-  { label: 'Vendors', to: '/vendor/1' },
+  { label: 'Vendors', to: '/vendors' },
 ];
 
 export default function SharedNav() {

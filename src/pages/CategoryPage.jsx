@@ -18,7 +18,7 @@ const catProducts = [
   { label: 'Glass', name: 'Amber Vessel Trio', price: '$190', vendor: 'Kindred Glass Co.', badge: null, bg: 'bg-amber-50', emoji: '🫙' },
 ];
 
-const vendorFilters = ['Nordic Craft Collective', 'Atelier Ojalanta', 'Terra & Form'];
+const vendorFilters = ['Chukwuemeka Tech Hub', 'Adaeze Fashion House', 'Nkechi Home Decor'];
 
 export default function CategoryPage() {
   const { id } = useParams();
@@ -56,23 +56,6 @@ export default function CategoryPage() {
           {/* Sidebar */}
           <aside className="w-full md:w-60 flex-shrink-0">
             <div className="sticky top-20 space-y-8">
-              {/* Account nav */}
-              <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm">
-                <h3 className="font-bold text-base text-[#000666] mb-4">My Account</h3>
-                <nav className="flex flex-col gap-1">
-                  {[
-                    { label: 'Orders', icon: '📦', to: '/dashboard' },
-                    { label: 'Saved Items', icon: '❤️', to: '/dashboard' },
-                    { label: 'Categories', icon: '⊞', to: '/category/1', active: true },
-                  ].map(item => (
-                    <Link key={item.label} to={item.to}
-                      className={`flex items-center gap-3 p-3 rounded-xl text-sm font-semibold transition-all ${item.active ? 'bg-indigo-50 text-[#000666]' : 'text-slate-500 hover:bg-slate-50 hover:text-[#000666]'}`}>
-                      <span>{item.icon}</span> {item.label}
-                    </Link>
-                  ))}
-                </nav>
-              </div>
-
               {/* Filters */}
               <div className="bg-white rounded-2xl p-5 border border-slate-100 shadow-sm space-y-6">
                 <div>

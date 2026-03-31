@@ -6,6 +6,7 @@ import { CartProvider } from './context/CartContext';
 import HomePage from './pages/HomePage';
 import ProductPage from './pages/ProductPage';
 import VendorPage from './pages/VendorPage';
+import VendorStorePage from './pages/VendorStorePage';
 import CategoryPage from './pages/CategoryPage';
 import SearchPage from './pages/SearchPage';
 import CartPage from './pages/CartPage';
@@ -27,7 +28,8 @@ function AnimatedRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<HomePage />} />
         <Route path="/product/:id" element={<ProductPage />} />
-        <Route path="/vendor/:id" element={<VendorPage />} />
+        <Route path="/vendors" element={<VendorPage />} />
+        <Route path="/vendor/:id" element={<VendorStorePage />} />
         <Route path="/category/:id" element={<CategoryPage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/cart" element={<CartPage />} />

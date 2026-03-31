@@ -105,7 +105,7 @@ export default function LoginPage() {
                     <p className="text-slate-500 text-sm">Sign in to your Ojalanta account.</p>
                   </div>
 
-                  {/* Social buttons */}
+                  {/* Social buttons — commented out for now
                   <div className="grid grid-cols-2 gap-3">
                     <button className="flex items-center justify-center gap-2.5 py-3 border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors text-sm font-semibold text-slate-700">
                       <FcGoogle size={18} /> Google
@@ -121,6 +121,7 @@ export default function LoginPage() {
                       <span className="bg-white px-4 text-xs font-bold text-slate-400 uppercase tracking-widest">or with email</span>
                     </div>
                   </div>
+                  */}
 
                   <form className="space-y-5" onSubmit={e => e.preventDefault()}>
                     <div className="space-y-1.5">

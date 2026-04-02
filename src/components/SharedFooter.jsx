@@ -6,6 +6,7 @@ import {
   FiShield, FiTruck, FiRefreshCw, FiHeadphones
 } from 'react-icons/fi';
 import { useLocale } from '../context/LocaleContext';
+import Logo from './Logo';
 
 const LINKS = {
   company: [
@@ -111,9 +112,7 @@ export default function SharedFooter() {
           {/* Brand col — spans 2 on md */}
           <div className="col-span-2 md:col-span-2">
             <Link to="/" className="inline-block mb-4">
-              <span className="text-2xl font-black text-white tracking-tight">
-                Ojal<span className="text-indigo-400">anta</span>
-              </span>
+              <Logo size="md" dark />
             </Link>
             <p className="text-sm leading-relaxed text-indigo-300/70 mb-6 max-w-xs">
               {t('footerDesc')}

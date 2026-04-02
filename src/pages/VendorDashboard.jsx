@@ -7,6 +7,7 @@ import { BsShieldCheck } from 'react-icons/bs';
 import { AiFillStar } from 'react-icons/ai';
 import { HiOutlineLocationMarker, HiOutlineCalendar } from 'react-icons/hi';
 import SharedFooter from '../components/SharedFooter';
+import Logo from '../components/Logo';
 
 const navItems = [
   { id: 'dashboard', label: 'Dashboard', icon: <FiGrid size={17} /> },
@@ -36,7 +37,7 @@ export default function VendorDashboard() {
       {/* Sidebar */}
       <aside className="hidden md:flex flex-col p-4 w-60 bg-white fixed left-0 top-0 h-full z-40 border-r border-slate-100 shadow-sm">
         <div className="mb-8 px-2 py-4">
-          <Link to="/" className="text-xl font-black text-[#000666]">Ojalanta</Link>
+          <Link to="/"><Logo size="sm" /></Link>
         </div>
         <div className="mb-6 px-2">
           <div className="flex items-center gap-3">

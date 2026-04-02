@@ -8,6 +8,7 @@ import {
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useLocale } from '../context/LocaleContext';
+import Logo from './Logo';
 
 const NAV_KEYS = [
   { key: 'home',       to: '/'          },
@@ -94,9 +95,7 @@ export default function SharedNav() {
 
             {/* Logo */}
             <Link to="/" className="shrink-0">
-              <span className="text-xl font-black tracking-tight text-gray-900">
-                Ojal<span className="text-[#000666]">anta</span>
-              </span>
+              <Logo size="md" />
             </Link>
 
             {/* Search bar — inline, desktop */}

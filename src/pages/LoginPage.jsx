@@ -11,6 +11,7 @@ import { MdVerifiedUser } from 'react-icons/md';
 import SharedFooter from '../components/SharedFooter';
 import { useAuth } from '../context/AuthContext';
 import { useLocale } from '../context/LocaleContext';
+import Logo from '../components/Logo';
 
 export default function LoginPage() {
   const [tab, setTab] = useState('login');
@@ -71,9 +72,7 @@ export default function LoginPage() {
     <div className="min-h-screen bg-[#f4f6fb]">
       {/* Top bar */}
       <div className="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 px-6 py-3.5">
-        <Link to="/" className="text-2xl font-black tracking-tighter text-[#000666]">
-          Ojalanta
-        </Link>
+        <Link to="/"><Logo size="md" /></Link>
       </div>
 
       <main className="min-h-screen flex items-center justify-center p-4 md:p-12 pt-24 pb-12 relative overflow-hidden">

@@ -1,21 +1,38 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FiArrowLeft, FiStar, FiShield, FiPackage, FiTrendingUp, FiGrid, FiList, FiSearch } from 'react-icons/fi';
 import { MdVerified } from 'react-icons/md';
 import SharedNav from '../components/SharedNav';
 import SharedFooter from '../components/SharedFooter';
 import ProductCard from '../components/ProductCard';
-import { vendors, products } from '../data/mockData';
+import { vendors as mockVendors, products as mockProducts } from '../data/mockData';
+import { vendorsApi, productsApi } from '../api';
+import { useLocale } from '../context/LocaleContext';
 
 export default function VendorStorePage() {
   const { id } = useParams();
-  const vendor = vendors.find(v => v.id === Number(id)) || vendors[0];
-  const allVendorProducts = products.filter(p => p.vendorId === vendor.id);
-  const displayProducts = allVendorProducts.length ? allVendorProducts : products.slice(0, 12);
+
+  const [apiVendor,   setApiVendor]   = useState(null);
+  const [apiProducts, setApiProducts] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setLoading(true);
+    Promise.all([
+      vendorsApi.getById(id).then(r => setApiVendor(r?.data || r)).catch(() => {}),
+      productsApi.getAll().then(r => setApiProducts(r?.data || r)).catch(() => {}),
+    ]).finally(() => setLoading(false));
+  }, [id]);
+
+  const vendor = apiVendor || mockVendors.find(v => v.id === Number(id)) || mockVendors[0];
+  const allProducts = Array.isArray(apiProducts) && apiProducts.length ? apiProducts : mockProducts;
+  const allVendorProducts = allProducts.filter(p => p.vendorId === Number(id) || p.vendorId === vendor?.id);
+  const displayProducts = allVendorProducts.length ? allVendorProducts : mockProducts.filter(p => p.vendorId === Number(id)).length ? mockProducts.filter(p => p.vendorId === Number(id)) : mockProducts.slice(0, 12);
 
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('default');
   const [view, setView] = useState('grid');
+  const { fmt } = useLocale();
 
   const filtered = displayProducts
     .filter(p => !search || p.name.toLowerCase().includes(search.toLowerCase()))

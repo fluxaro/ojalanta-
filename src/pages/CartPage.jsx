@@ -7,10 +7,12 @@ import SharedNav from '../components/SharedNav';
 import SharedFooter from '../components/SharedFooter';
 import { useCart } from '../context/CartContext';
 import { vendors } from '../data/mockData';
+import { useLocale } from '../context/LocaleContext';
 
 export default function CartPage() {
   const { items, removeFromCart, updateQty, cartTotal } = useCart();
   const navigate = useNavigate();
+  const { fmt, t } = useLocale();
 
   const [coupon, setCoupon] = useState('');
   const [couponApplied, setCouponApplied] = useState(false);
@@ -44,11 +46,11 @@ export default function CartPage() {
             <div className="w-24 h-24 bg-indigo-50 rounded-3xl flex items-center justify-center mx-auto mb-5">
               <FiShoppingBag size={40} className="text-[#000666]" />
             </div>
-            <h2 className="text-2xl font-extrabold text-gray-900 mb-2">Your cart is empty</h2>
-            <p className="text-gray-400 mb-7 text-sm">Add some items and they'll show up here.</p>
+            <h2 className="text-2xl font-extrabold text-gray-900 mb-2">{t('yourCart')}</h2>
+            <p className="text-gray-400 mb-7 text-sm">{t('emptyCart')}</p>
             <Link to="/search"
               className="inline-flex items-center gap-2 bg-[#000666] text-white px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-indigo-900 transition-colors shadow-lg shadow-indigo-200">
-              Start Shopping <FiArrowRight size={15} />
+              {t('continueShopping')} <FiArrowRight size={15} />
             </Link>
           </div>
         </main>
@@ -65,14 +67,14 @@ export default function CartPage() {
 
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 py-5 text-sm text-gray-500">
-          <Link to="/" className="hover:text-[#000666] transition-colors">Home</Link>
+          <Link to="/" className="hover:text-[#000666] transition-colors">{t('home')}</Link>
           <FiChevronRight size={13} />
-          <span className="text-gray-900 font-semibold">Shopping Cart</span>
+          <span className="text-gray-900 font-semibold">{t('yourCart')}</span>
         </nav>
 
         {/* Page title */}
         <h1 className="text-2xl font-extrabold text-gray-900 mb-6">
-          Shopping Cart ({items.length} {items.length === 1 ? 'Item' : 'Items'})
+          {t('yourCart')} ({items.length} {items.length === 1 ? 'Item' : 'Items'})
         </h1>
 
         <div className="flex flex-col lg:flex-row gap-6 items-start">
@@ -104,7 +106,7 @@ export default function CartPage() {
                       </div>
                       <Link to={`/vendor/${vendorId}`}
                         className="text-xs font-bold text-[#000666] hover:underline">
-                        Visit Store
+                        {t('visitStore')}
                       </Link>
                     </div>
 
@@ -162,10 +164,10 @@ export default function CartPage() {
                               </div>
                               <div className="text-right">
                                 <p className="font-extrabold text-gray-900 text-base">
-                                  ${(item.price * item.quantity).toFixed(2)}
+                                  {fmt(item.price * item.quantity)}
                                 </p>
                                 {item.quantity > 1 && (
-                                  <p className="text-[11px] text-gray-400">(${item.price.toFixed(2)} / ea)</p>
+                                  <p className="text-[11px] text-gray-400">({fmt(item.price)} / ea)</p>
                                 )}
                               </div>
                             </div>
@@ -231,7 +233,7 @@ export default function CartPage() {
             {/* Continue shopping */}
             <Link to="/search"
               className="flex items-center justify-center gap-2 h-12 border-2 border-dashed border-gray-200 rounded-2xl text-sm font-semibold text-gray-400 hover:text-[#000666] hover:border-[#000666] transition-colors">
-              ← Continue Shopping
+              ← {t('continueShopping')}
             </Link>
           </div>
 
@@ -241,7 +243,7 @@ export default function CartPage() {
 
               {/* Header */}
               <div className="px-5 py-4 border-b border-gray-100">
-                <h2 className="font-extrabold text-gray-900 text-base">Order Summary</h2>
+                <h2 className="font-extrabold text-gray-900 text-base">{t('orderSummary')}</h2>
               </div>
 
               <div className="px-5 py-4 space-y-4">
@@ -293,29 +295,29 @@ export default function CartPage() {
                 {/* Line items */}
                 <div className="space-y-2.5 pt-2 border-t border-gray-100">
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-500">Subtotal ({items.length} items)</span>
-                    <span className="font-semibold text-gray-800">${cartTotal.toFixed(2)}</span>
+                    <span className="text-gray-500">{t('subtotal')} ({items.length} items)</span>
+                    <span className="font-semibold text-gray-800">{fmt(cartTotal)}</span>
                   </div>
                   {couponApplied && (
                     <div className="flex justify-between text-sm">
                       <span className="text-emerald-600 font-semibold">Discount (10%)</span>
-                      <span className="font-bold text-emerald-600">-${discount.toFixed(2)}</span>
+                      <span className="font-bold text-emerald-600">-{fmt(discount)}</span>
                     </div>
                   )}
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-500">Shipping</span>
-                    <span className="font-semibold text-gray-800">${shipping.toFixed(2)}</span>
+                    <span className="text-gray-500">{t('shipping')}</span>
+                    <span className="font-semibold text-gray-800">{fmt(shipping)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-gray-500">Estimated Tax</span>
-                    <span className="font-semibold text-gray-800">${tax.toFixed(2)}</span>
+                    <span className="font-semibold text-gray-800">{fmt(tax)}</span>
                   </div>
                 </div>
 
                 {/* Total */}
                 <div className="flex justify-between items-center pt-3 border-t border-gray-100">
-                  <span className="font-extrabold text-gray-900 text-base">Total</span>
-                  <span className="text-2xl font-black text-gray-900">${total.toFixed(2)}</span>
+                  <span className="font-extrabold text-gray-900 text-base">{t('total')}</span>
+                  <span className="text-2xl font-black text-gray-900">{fmt(total)}</span>
                 </div>
 
                 {/* CTA */}
@@ -323,13 +325,13 @@ export default function CartPage() {
                   onClick={() => navigate('/login')}
                   className="w-full bg-[#000666] text-white py-4 rounded-xl font-extrabold text-sm hover:bg-indigo-900 transition-all shadow-lg shadow-indigo-200 active:scale-[0.98] flex items-center justify-center gap-2 group"
                 >
-                  Proceed to Checkout
+                  {t('checkout')}
                 </button>
 
                 {/* Secure */}
                 <div className="flex items-center justify-center gap-1.5">
                   <FiLock size={12} className="text-gray-400" />
-                  <p className="text-[11px] text-gray-400 font-semibold">Secure Checkout</p>
+                  <p className="text-[11px] text-gray-400 font-semibold">{t('checkout')}</p>
                 </div>
               </div>
             </div>

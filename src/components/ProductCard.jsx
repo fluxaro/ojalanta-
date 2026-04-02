@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FiHeart, FiStar, FiMinus, FiPlus, FiShoppingCart } from 'react-icons/fi';
 import { useCart } from '../context/CartContext';
+import { useLocale } from '../context/LocaleContext';
 
 const badgeColors = {
   'Best Seller': 'bg-amber-500 text-white',
@@ -13,6 +14,7 @@ const badgeColors = {
 
 export default function ProductCard({ product }) {
   const { addToCart, updateQty, items } = useCart();
+  const { fmt, t } = useLocale();
   const [liked, setLiked] = useState(false);
 
   const cartItem = items.find(i => i.id === product.id);
@@ -28,8 +30,8 @@ export default function ProductCard({ product }) {
   const handleLike = e => { e.preventDefault(); e.stopPropagation(); setLiked(l => !l); };
 
   return (
-    <Link to={`/product/${product.id}`} className="group block">
-      <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-gray-200 hover:shadow-xl transition-all duration-250 flex flex-col">
+    <Link to={`/product/${product.id}`} className="group block h-full">
+      <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-gray-200 hover:shadow-xl transition-all duration-250 flex flex-col h-full">
 
         {/* ── Image ── */}
         <div className="relative bg-gray-50 overflow-hidden" style={{ aspectRatio: '1/1' }}>
@@ -63,7 +65,7 @@ export default function ProductCard({ product }) {
           {!product.inStock && (
             <div className="absolute inset-0 bg-white/75 backdrop-blur-[2px] flex items-center justify-center">
               <span className="text-xs font-bold text-gray-500 bg-white px-3 py-1.5 rounded-full border border-gray-200 shadow-sm">
-                Out of stock
+                {t('outOfStock')}
               </span>
             </div>
           )}
@@ -83,9 +85,9 @@ export default function ProductCard({ product }) {
           {/* Price + rating */}
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-baseline gap-1.5">
-              <span className="text-base font-extrabold text-gray-900">${product.price}</span>
+              <span className="text-base font-extrabold text-gray-900">{fmt(product.price)}</span>
               {product.originalPrice && (
-                <span className="text-xs text-gray-400 line-through">${product.originalPrice}</span>
+                <span className="text-xs text-gray-400 line-through">{fmt(product.originalPrice)}</span>
               )}
             </div>
             <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-full">
@@ -101,7 +103,7 @@ export default function ProductCard({ product }) {
                 onClick={handleAdd}
                 className="w-full py-2.5 rounded-xl bg-[#000666] text-white text-xs font-bold hover:bg-indigo-900 transition-colors flex items-center justify-center gap-1.5 active:scale-[0.97]"
               >
-                <FiShoppingCart size={13} /> Add to Cart
+                <FiShoppingCart size={13} /> {t('addToCart')}
               </button>
             ) : (
               <div className="flex items-center justify-between bg-[#000666] rounded-xl px-1.5 py-1.5">
@@ -122,7 +124,7 @@ export default function ProductCard({ product }) {
             )
           ) : (
             <button disabled className="w-full py-2.5 rounded-xl bg-gray-100 text-gray-400 text-xs font-bold cursor-not-allowed">
-              Out of stock
+              {t('outOfStock')}
             </button>
           )}
         </div>

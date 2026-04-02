@@ -61,49 +61,49 @@ export const vendors = [
 export const products = [
   // ── Electronics ──────────────────────────────────────────────────────────
   {
-    id: 1, name: 'Wireless Pro Headphones X1', price: 299, originalPrice: 399,
+    id: 1, name: 'Wireless Pro Headphones X1', price: 479000, originalPrice: 639000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.8, reviews: 2341, badge: 'Best Seller', inStock: true,
     image: img('1505740420928-5e560c06d30e'),
   },
   {
-    id: 2, name: 'Smart Home Hub Pro', price: 149, originalPrice: 199,
+    id: 2, name: 'Smart Home Hub Pro', price: 238000, originalPrice: 319000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.7, reviews: 1203, badge: 'Sale', inStock: true,
     image: img('1558618666-fcd25c85cd64'),
   },
   {
-    id: 3, name: 'Mechanical Keyboard RGB', price: 175, originalPrice: 220,
+    id: 3, name: 'Mechanical Keyboard RGB', price: 280000, originalPrice: 352000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.8, reviews: 3421, badge: 'Hot', inStock: true,
     image: img('1587829741301-dc798b83add3'),
   },
   {
-    id: 4, name: 'Noise Cancelling Earbuds', price: 129, originalPrice: 169,
+    id: 4, name: 'Noise Cancelling Earbuds', price: 206000, originalPrice: 270000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.6, reviews: 987, badge: null, inStock: true,
     image: img('1590658268037-41402bb9e1e4'),
   },
   {
-    id: 5, name: 'Portable Bluetooth Speaker', price: 89, originalPrice: 119,
+    id: 5, name: 'Portable Bluetooth Speaker', price: 142000, originalPrice: 190000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.5, reviews: 654, badge: null, inStock: true,
     image: img('1608043152269-423dbba4e7e1'),
   },
   {
-    id: 6, name: 'Smart Watch Series 9', price: 349, originalPrice: 429,
+    id: 6, name: 'Smart Watch Series 9', price: 558000, originalPrice: 686000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.9, reviews: 4521, badge: 'Best Seller', inStock: true,
     image: img('1523275335684-37898b6baf30'),
   },
   {
-    id: 7, name: 'Laptop Stand Aluminium', price: 59, originalPrice: null,
+    id: 7, name: 'Laptop Stand Aluminium', price: 94000, originalPrice: null,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.4, reviews: 321, badge: null, inStock: true,
     image: img('1593642632559-0c6d3fc62b89'),
   },
   {
-    id: 8, name: 'USB-C Hub 7-in-1', price: 69, originalPrice: 89,
+    id: 8, name: 'USB-C Hub 7-in-1', price: 110000, originalPrice: 142000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.6, reviews: 876, badge: null, inStock: true,
     image: img('1526406915894-7bcd65f60845'),
@@ -111,43 +111,43 @@ export const products = [
 
   // ── Fashion ───────────────────────────────────────────────────────────────
   {
-    id: 9, name: 'Ankara Print Tote Bag', price: 189, originalPrice: 249,
+    id: 9, name: 'Ankara Print Tote Bag', price: 302000, originalPrice: 398000,
     category: 'Fashion', vendor: 'Adaeze Fashion House', vendorId: 2,
     rating: 4.9, reviews: 876, badge: 'New', inStock: true,
     image: img('1548036161-65effc0c888a'),
   },
   {
-    id: 10, name: 'Aso-oke Midi Dress', price: 145, originalPrice: 195,
+    id: 10, name: 'Aso-oke Midi Dress', price: 232000, originalPrice: 312000,
     category: 'Fashion', vendor: 'Adaeze Fashion House', vendorId: 2,
     rating: 4.7, reviews: 654, badge: 'New', inStock: true,
     image: img('1515886657613-9f3515b0c78f'),
   },
   {
-    id: 11, name: 'Agbada Premium Set', price: 320, originalPrice: 420,
+    id: 11, name: 'Agbada Premium Set', price: 512000, originalPrice: 672000,
     category: 'Fashion', vendor: 'Adaeze Fashion House', vendorId: 2,
     rating: 4.8, reviews: 432, badge: null, inStock: true,
     image: img('1539109136881-3be0616acf4b'),
   },
   {
-    id: 12, name: 'Linen Kaftan Collection', price: 79, originalPrice: 99,
+    id: 12, name: 'Linen Kaftan Collection', price: 126000, originalPrice: 158000,
     category: 'Fashion', vendor: 'Adaeze Fashion House', vendorId: 2,
     rating: 4.6, reviews: 543, badge: 'Sale', inStock: true,
     image: img('1602810318383-e386cc2a3ccf'),
   },
   {
-    id: 13, name: 'Leather Brogues', price: 245, originalPrice: 310,
+    id: 13, name: 'Leather Brogues', price: 392000, originalPrice: 496000,
     category: 'Fashion', vendor: 'Adaeze Fashion House', vendorId: 2,
     rating: 4.8, reviews: 789, badge: null, inStock: true,
     image: img('1542291026-7eec264c27ff'),
   },
   {
-    id: 14, name: 'Adire Knit Sweater', price: 165, originalPrice: 210,
+    id: 14, name: 'Adire Knit Sweater', price: 264000, originalPrice: 336000,
     category: 'Fashion', vendor: 'Adaeze Fashion House', vendorId: 2,
     rating: 4.7, reviews: 321, badge: 'Trending', inStock: true,
     image: img('1434389677669-e08b4cac3105'),
   },
   {
-    id: 15, name: 'Structured Senator Blazer', price: 195, originalPrice: 260,
+    id: 15, name: 'Structured Senator Blazer', price: 312000, originalPrice: 416000,
     category: 'Fashion', vendor: 'Adaeze Fashion House', vendorId: 2,
     rating: 4.6, reviews: 234, badge: null, inStock: false,
     image: img('1507679799987-c73779587ccf'),
@@ -383,7 +383,7 @@ export const products = [
     image: img('1587829741301-dc798b83add3'),
   },
   {
-    id: 52, name: 'Ergonomic Mouse Wireless', price: 79, originalPrice: 99,
+    id: 52, name: 'Ergonomic Mouse Wireless', price: 126000, originalPrice: 158000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.6, reviews: 765, badge: null, inStock: true,
     image: img('1526406915894-7bcd65f60845'),

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   FiMail, FiLock, FiArrowRight, FiEye, FiEyeOff,
@@ -9,11 +9,63 @@ import { FcGoogle } from 'react-icons/fc';
 import { FaApple } from 'react-icons/fa';
 import { MdVerifiedUser } from 'react-icons/md';
 import SharedFooter from '../components/SharedFooter';
+import { useAuth } from '../context/AuthContext';
+import { useLocale } from '../context/LocaleContext';
 
 export default function LoginPage() {
   const [tab, setTab] = useState('login');
   const [role, setRole] = useState('customer');
   const [showPass, setShowPass] = useState(false);
+
+  // Login form state
+  const [loginEmail, setLoginEmail]       = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
+
+  // Register form state
+  const [regName,     setRegName]     = useState('');
+  const [regEmail,    setRegEmail]    = useState('');
+  const [regPassword, setRegPassword] = useState('');
+  const [regConfirm,  setRegConfirm]  = useState('');
+  const [regAgree,    setRegAgree]    = useState(false);
+
+  const [submitting, setSubmitting] = useState(false);
+  const [formError,  setFormError]  = useState('');
+
+  const { login, register } = useAuth();
+  const { t } = useLocale();
+  const navigate = useNavigate();
+
+  const handleLogin = async e => {
+    e.preventDefault();
+    setFormError('');
+    if (!loginEmail || !loginPassword) { setFormError('Please fill in all fields.'); return; }
+    setSubmitting(true);
+    try {
+      await login(loginEmail, loginPassword);
+      navigate('/dashboard');
+    } catch (err) {
+      setFormError(err.message || 'Login failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleRegister = async e => {
+    e.preventDefault();
+    setFormError('');
+    if (!regName || !regEmail || !regPassword) { setFormError('Please fill in all fields.'); return; }
+    if (regPassword !== regConfirm) { setFormError('Passwords do not match.'); return; }
+    if (!regAgree) { setFormError('Please accept the terms.'); return; }
+    setSubmitting(true);
+    try {
+      await register(regName, regEmail, regPassword, role);
+      navigate('/dashboard');
+    } catch (err) {
+      setFormError(err.message || 'Registration failed. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-[#f4f6fb]">
@@ -83,10 +135,10 @@ export default function LoginPage() {
           <div className="flex flex-col gap-6">
             {/* Tab switcher */}
             <div className="inline-flex p-1 bg-white rounded-xl shadow-sm border border-gray-100 self-start">
-              {[['login', 'Sign In'], ['register', 'Create Account']].map(([t, label]) => (
-                <button key={t} onClick={() => setTab(t)}
+              {[['login', t('signIn')], ['register', t('createAccount')]].map(([tab2, label]) => (
+                <button key={tab2} onClick={() => setTab(tab2)}
                   className={`px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${
-                    tab === t ? 'bg-[#000666] text-white shadow-sm' : 'text-slate-500 hover:text-[#000666]'
+                    tab === tab2 ? 'bg-[#000666] text-white shadow-sm' : 'text-slate-500 hover:text-[#000666]'
                   }`}>
                   {label}
                 </button>
@@ -123,12 +175,18 @@ export default function LoginPage() {
                   </div>
                   */}
 
-                  <form className="space-y-5" onSubmit={e => e.preventDefault()}>
+                  <form className="space-y-5" onSubmit={handleLogin}>
+                    {formError && tab === 'login' && (
+                      <div className="bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-4 py-3 rounded-xl">
+                        {formError}
+                      </div>
+                    )}
                     <div className="space-y-1.5">
                       <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Email Address</label>
                       <div className="relative">
                         <FiMail size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                         <input type="email" placeholder="name@example.com"
+                          value={loginEmail} onChange={e => setLoginEmail(e.target.value)}
                           className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
                       </div>
                     </div>
@@ -140,6 +198,7 @@ export default function LoginPage() {
                       <div className="relative">
                         <FiLock size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                         <input type={showPass ? 'text' : 'password'} placeholder="Enter your password"
+                          value={loginPassword} onChange={e => setLoginPassword(e.target.value)}
                           className="w-full pl-11 pr-11 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
                         <button type="button" onClick={() => setShowPass(!showPass)}
                           className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
@@ -147,9 +206,9 @@ export default function LoginPage() {
                         </button>
                       </div>
                     </div>
-                    <button type="submit"
-                      className="w-full py-4 bg-[#000666] text-white font-bold rounded-xl shadow-lg shadow-indigo-200 hover:bg-indigo-900 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-                      Sign In <FiArrowRight size={16} />
+                    <button type="submit" disabled={submitting}
+                      className="w-full py-4 bg-[#000666] text-white font-bold rounded-xl shadow-lg shadow-indigo-200 hover:bg-indigo-900 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                      {submitting ? 'Signing in…' : <> Sign In <FiArrowRight size={16} /> </>}
                     </button>
                   </form>
                 </motion.div>
@@ -187,37 +246,46 @@ export default function LoginPage() {
                     </div>
                   </div>
 
-                  <form className="space-y-4" onSubmit={e => e.preventDefault()}>
+                  <form className="space-y-4" onSubmit={handleRegister}>
+                    {formError && tab === 'register' && (
+                      <div className="bg-red-50 border border-red-200 text-red-700 text-xs font-semibold px-4 py-3 rounded-xl">
+                        {formError}
+                      </div>
+                    )}
                     <div className="grid grid-cols-2 gap-4">
-                      {[['Full Name', 'text', 'John Doe'], ['Email', 'email', 'john@example.com']].map(([label, type, ph]) => (
-                        <div key={label} className="space-y-1.5">
-                          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">{label}</label>
-                          <input type={type} placeholder={ph}
-                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
-                        </div>
-                      ))}
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Full Name</label>
+                        <input type="text" placeholder="John Doe" value={regName} onChange={e => setRegName(e.target.value)}
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Email</label>
+                        <input type="email" placeholder="john@example.com" value={regEmail} onChange={e => setRegEmail(e.target.value)}
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
+                      </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
-                      {[
-                        { label: 'Password', ph: 'Enter password' },
-                        { label: 'Confirm',  ph: 'Confirm password' },
-                      ].map(({ label, ph }) => (
-                        <div key={label} className="space-y-1.5">
-                          <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">{label}</label>
-                          <input type="password" placeholder={ph}
-                            className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
-                        </div>
-                      ))}
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Password</label>
+                        <input type="password" placeholder="Enter password" value={regPassword} onChange={e => setRegPassword(e.target.value)}
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Confirm</label>
+                        <input type="password" placeholder="Confirm password" value={regConfirm} onChange={e => setRegConfirm(e.target.value)}
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
+                      </div>
                     </div>
                     <div className="flex items-start gap-3 pt-1">
-                      <input type="checkbox" className="mt-1 w-4 h-4 rounded border-slate-300 accent-[#000666]" />
+                      <input type="checkbox" checked={regAgree} onChange={e => setRegAgree(e.target.checked)}
+                        className="mt-1 w-4 h-4 rounded border-slate-300 accent-[#000666]" />
                       <p className="text-xs text-slate-500 leading-relaxed">
                         I agree to the <a href="#" className="text-[#000666] font-bold hover:underline">Terms of Service</a> and <a href="#" className="text-[#000666] font-bold hover:underline">Privacy Policy</a>.
                       </p>
                     </div>
-                    <button type="submit"
-                      className="w-full py-4 bg-[#000666] text-white font-bold rounded-xl shadow-lg shadow-indigo-200 hover:bg-indigo-900 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-                      Create Account <FiArrowRight size={16} />
+                    <button type="submit" disabled={submitting}
+                      className="w-full py-4 bg-[#000666] text-white font-bold rounded-xl shadow-lg shadow-indigo-200 hover:bg-indigo-900 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                      {submitting ? 'Creating account…' : <> Create Account <FiArrowRight size={16} /> </>}
                     </button>
                   </form>
                 </motion.div>

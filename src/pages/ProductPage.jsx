@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { FiChevronRight, FiMinus, FiPlus, FiHeart, FiShare2, FiStar, FiTruck, FiRefreshCw, FiShield, FiMapPin, FiCalendar } from 'react-icons/fi';
 import { MdVerified, MdLocalShipping } from 'react-icons/md';
@@ -6,8 +6,10 @@ import { BsShieldCheck, BsBagPlus, BsBoxSeam } from 'react-icons/bs';
 import SharedNav from '../components/SharedNav';
 import SharedFooter from '../components/SharedFooter';
 import ProductCard from '../components/ProductCard';
-import { products, vendors } from '../data/mockData';
+import { products as mockProducts, vendors as mockVendors } from '../data/mockData';
 import { useCart } from '../context/CartContext';
+import { productsApi, vendorsApi } from '../api';
+import { useLocale } from '../context/LocaleContext';
 
 const TABS = ['Product Details', 'Specifications', 'Reviews (48)', 'Q&A'];
 
@@ -20,9 +22,31 @@ const reviews = [
 
 export default function ProductPage() {
   const { id } = useParams();
-  const product = products.find(p => p.id === Number(id)) || products[0];
-  const vendor = vendors.find(v => v.id === product.vendorId) || vendors[0];
-  const relatedProducts = products.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
+
+  const [apiProduct, setApiProduct] = useState(null);
+  const [apiVendor,  setApiVendor]  = useState(null);
+  const [allProducts, setAllProducts] = useState(mockProducts);
+
+  useEffect(() => {
+    productsApi.getById(id)
+      .then(r => { const p = r?.data || r; setApiProduct(p); })
+      .catch(() => {});
+    productsApi.getAll()
+      .then(r => { const ps = r?.data || r; if (Array.isArray(ps) && ps.length) setAllProducts(ps); })
+      .catch(() => {});
+  }, [id]);
+
+  useEffect(() => {
+    if (apiProduct?.vendorId) {
+      vendorsApi.getById(apiProduct.vendorId)
+        .then(r => setApiVendor(r?.data || r))
+        .catch(() => {});
+    }
+  }, [apiProduct]);
+
+  const product = apiProduct || mockProducts.find(p => p.id === Number(id)) || mockProducts[0];
+  const vendor  = apiVendor  || mockVendors.find(v => v.id === product.vendorId) || mockVendors[0];
+  const relatedProducts = allProducts.filter(p => p.category === product.category && p.id !== product.id).slice(0, 4);
 
   const [activeImg, setActiveImg] = useState(0);
   const [qty, setQty] = useState(1);
@@ -31,6 +55,7 @@ export default function ProductPage() {
   const [added, setAdded] = useState(false);
   const { addToCart } = useCart();
   const navigate = useNavigate();
+  const { fmt, t } = useLocale();
 
   const discount = product.originalPrice
     ? Math.round((1 - product.price / product.originalPrice) * 100)
@@ -58,7 +83,7 @@ export default function ProductPage() {
 
         {/* ── BREADCRUMB ── */}
         <nav className="flex items-center gap-1.5 py-5 text-xs text-gray-400 flex-wrap">
-          <Link to="/" className="hover:text-[#000666] transition-colors">Home</Link>
+          <Link to="/" className="hover:text-[#000666] transition-colors">{t('home')}</Link>
           <FiChevronRight size={11} />
           <Link to="/category/1" className="hover:text-[#000666] transition-colors">Categories</Link>
           <FiChevronRight size={11} />
@@ -143,9 +168,9 @@ export default function ProductPage() {
 
             {/* Price */}
             <div className="flex items-baseline gap-3 mb-6 pb-6 border-b border-gray-100">
-              <span className="text-4xl font-extrabold text-gray-900">${product.price.toFixed(2)}</span>
+              <span className="text-4xl font-extrabold text-gray-900">{fmt(product.price)}</span>
               {product.originalPrice && (
-                <span className="text-xl text-gray-400 line-through">${product.originalPrice.toFixed(2)}</span>
+                <span className="text-xl text-gray-400 line-through">{fmt(product.originalPrice)}</span>
               )}
               {discount && (
                 <span className="text-sm font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded-lg">Save {discount}%</span>
@@ -197,7 +222,7 @@ export default function ProductPage() {
                 }`}
               >
                 <BsBagPlus size={16} />
-                {added ? 'Added to Cart ✓' : 'Add to Cart'}
+                {added ? 'Added to Cart ✓' : t('cart')}
               </button>
               <button
                 onClick={handleBuyNow}
@@ -461,8 +486,8 @@ export default function ProductPage() {
         {/* ── YOU MIGHT ALSO LIKE ── */}
         <section>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-extrabold text-gray-900">You Might Also Like</h2>
-            <Link to="/search" className="text-sm font-semibold text-[#000666] hover:underline">View All</Link>
+            <h2 className="text-xl font-extrabold text-gray-900">{t('youMightAlsoLike')}</h2>
+            <Link to="/search" className="text-sm font-semibold text-[#000666] hover:underline">{t('viewAll')}</Link>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {relatedProducts.map(p => (

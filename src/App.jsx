@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { CartProvider } from './context/CartContext';
+import { AuthProvider } from './context/AuthContext';
+import { LocaleProvider } from './context/LocaleContext';
 
 import HomePage from './pages/HomePage';
 import ProductPage from './pages/ProductPage';
@@ -45,10 +47,14 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <BrowserRouter>
-      <CartProvider>
-        <ScrollToTop />
-        <AnimatedRoutes />
-      </CartProvider>
+      <AuthProvider>
+        <LocaleProvider>
+          <CartProvider>
+            <ScrollToTop />
+            <AnimatedRoutes />
+          </CartProvider>
+        </LocaleProvider>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

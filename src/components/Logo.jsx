@@ -1,42 +1,37 @@
-/**
- * Logo — icon mark + italic wordmark
- * Props:
- *   size   — 'sm' | 'md' | 'lg'  (default 'md')
- *   dark   — true = white text (for dark backgrounds)
- *   iconOnly — render just the icon mark
- */
 export default function Logo({ size = 'md', dark = false, iconOnly = false }) {
-  const sizes = {
-    sm: { icon: 24, text: 'text-lg',  gap: 'gap-1.5' },
-    md: { icon: 30, text: 'text-xl',  gap: 'gap-2'   },
-    lg: { icon: 40, text: 'text-3xl', gap: 'gap-2.5' },
-  };
-  const { icon: s, text, gap } = sizes[size] || sizes.md;
+  const cfg = {
+    sm: { s: 26, ojaSize: 'text-xl',  lantaSize: 'text-base', gap: 'gap-1.5' },
+    md: { s: 34, ojaSize: 'text-2xl', lantaSize: 'text-lg',   gap: 'gap-2'   },
+    lg: { s: 44, ojaSize: 'text-4xl', lantaSize: 'text-2xl',  gap: 'gap-3'   },
+  }[size] || { s: 34, ojaSize: 'text-2xl', lantaSize: 'text-lg', gap: 'gap-2' };
 
   return (
-    <span className={`inline-flex items-center ${gap} select-none`}>
-      {/* Icon mark */}
-      <svg width={s} height={s} viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="40" height="40" rx="9" fill="#000666"/>
-        {/* Italic O */}
-        <text
-          x="20" y="29"
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontSize="26"
-          fontWeight="700"
-          fontStyle="italic"
-          textAnchor="middle"
-          fill="white"
-          letterSpacing="-1"
-        >O</text>
-        {/* Accent dot */}
-        <circle cx="29" cy="30" r="3.5" fill="#6366f1"/>
+    <span className={`inline-flex items-center ${cfg.gap} select-none`}>
+
+      {/* ── Icon mark ── */}
+      <svg width={cfg.s} height={cfg.s} viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="44" height="44" rx="10" fill="#ea580c"/>
+        <rect x="1" y="1" width="42" height="42" rx="9" stroke="white" strokeOpacity="0.2" strokeWidth="1.5"/>
+        {/* Large bold italic O */}
+        <text x="11" y="33" fontFamily="Georgia, serif" fontSize="32" fontWeight="900"
+          fontStyle="italic" fill="white" letterSpacing="-2">O</text>
+        {/* ja — superscript top-right */}
+        <text x="29" y="21" fontFamily="Georgia, serif" fontSize="14" fontWeight="700"
+          fontStyle="italic" fill="#fed7aa" letterSpacing="-0.5">ja</text>
+        <circle cx="37" cy="34" r="3" fill="#fb923c"/>
       </svg>
 
-      {/* Wordmark */}
+      {/* ── Wordmark ── */}
       {!iconOnly && (
-        <span className={`font-black italic tracking-tight leading-none ${text} ${dark ? 'text-white' : 'text-gray-900'}`}>
-          Ojal<span className="text-[#000666] not-italic" style={dark ? { color: '#818cf8' } : {}}>anta</span>
+        <span className="inline-flex items-baseline leading-none gap-0">
+          {/* Oja — large, black weight, italic */}
+          <span className={`font-black italic tracking-tight ${cfg.ojaSize} ${dark ? 'text-white' : 'text-orange-600'}`}>
+            Oja
+          </span>
+          {/* lanta — same color family, lighter weight, slightly smaller, not italic */}
+          <span className={`font-semibold tracking-tight ${cfg.lantaSize} ${dark ? 'text-orange-300' : 'text-orange-400'}`}>
+            lanta
+          </span>
         </span>
       )}
     </span>

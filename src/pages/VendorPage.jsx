@@ -86,7 +86,7 @@ export default function VendorPage() {
                   <FiSearch size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
                   <input value={search} onChange={e => { setSearch(e.target.value); setPage(1); }}
                     placeholder="Vendor name..."
-                    className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-[#000666] transition-colors bg-gray-50" />
+                    className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-orange-600 transition-colors bg-gray-50" />
                 </div>
               </div>
 
@@ -102,8 +102,8 @@ export default function VendorPage() {
                       <label key={name} className="flex items-center gap-2 cursor-pointer group">
                         <input type="checkbox" checked={selectedCats.includes(name)}
                           onChange={() => { toggleCat(name); setPage(1); }}
-                          className="w-4 h-4 rounded border-gray-300 accent-[#000666]" />
-                        <span className={`text-sm flex-1 ${selectedCats.includes(name) ? 'font-bold text-[#000666]' : 'text-gray-600'}`}>
+                          className="w-4 h-4 rounded border-gray-300 accent-orange-600" />
+                        <span className={`text-sm flex-1 ${selectedCats.includes(name) ? 'font-bold text-orange-600' : 'text-gray-600'}`}>
                           {name}
                         </span>
                         <span className="text-xs text-gray-400">({count})</span>
@@ -125,7 +125,7 @@ export default function VendorPage() {
                       <label key={r.value} className="flex items-center gap-2 cursor-pointer">
                         <input type="radio" name="rating" checked={minRating === r.value}
                           onChange={() => { setMinRating(r.value); setPage(1); }}
-                          className="w-4 h-4 accent-[#000666]" />
+                          className="w-4 h-4 accent-orange-600" />
                         <div className="flex items-center gap-0.5">
                           {[1,2,3,4,5].map(s => (
                             <FiStar key={s} size={11} className={s <= r.value ? 'text-amber-400 fill-amber-400' : 'text-gray-300'} />
@@ -145,7 +145,7 @@ export default function VendorPage() {
                   {shipsOpen ? <FiChevronUp size={13} className="text-gray-400" /> : <FiChevronDown size={13} className="text-gray-400" />}
                 </button>
                 {shipsOpen && (
-                  <select className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-[#000666] bg-gray-50 text-gray-600">
+                  <select className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-orange-600 bg-gray-50 text-gray-600">
                     <option>Any Location</option>
                     <option>Lagos</option>
                     <option>Abuja</option>
@@ -155,7 +155,7 @@ export default function VendorPage() {
                 )}
               </div>
 
-              <button className="w-full py-2.5 bg-[#000666] text-white rounded-xl font-bold text-sm hover:bg-indigo-900 transition-colors">
+              <button className="w-full py-2.5 bg-orange-600 text-white rounded-xl font-bold text-sm hover:bg-orange-700 transition-colors">
                 Apply Filters
               </button>
               {(selectedCats.length > 0 || minRating > 0 || search) && (
@@ -181,7 +181,7 @@ export default function VendorPage() {
               <div className="flex items-center gap-2 shrink-0">
                 <span className="text-sm text-gray-500">Sort by:</span>
                 <select value={sort} onChange={e => { setSort(e.target.value); setPage(1); }}
-                  className="px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-[#000666] bg-white text-gray-700">
+                  className="px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-orange-600 bg-white text-gray-700">
                   <option>Top Rated</option>
                   <option>Most Sales</option>
                   <option>Most Products</option>
@@ -195,7 +195,7 @@ export default function VendorPage() {
                 <FiSearch size={36} className="text-gray-200 mx-auto mb-4" />
                 <p className="text-gray-500 font-semibold">No vendors match your filters.</p>
                 <button onClick={() => { setSelectedCats([]); setMinRating(0); setSearch(''); setPage(1); }}
-                  className="mt-3 text-sm text-[#000666] hover:underline">Clear filters</button>
+                  className="mt-3 text-sm text-orange-600 hover:underline">Clear filters</button>
               </div>
             )}
 
@@ -206,25 +206,38 @@ export default function VendorPage() {
                 const extraCount    = v.vendorProducts.length - 3;
                 return (
                   <Link key={v.id} to={`/vendor/${v.id}`}>
-                    <div className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-indigo-200 hover:shadow-xl transition-all duration-200 flex flex-col h-full">
+                    <div className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-orange-200 hover:shadow-xl transition-all duration-200 flex flex-col h-full">
 
                       {/* Banner */}
                       <div className="relative h-44 overflow-hidden bg-gray-100 shrink-0">
                         <img src={v.cover || v.image} alt={v.name}
                           className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
                         {/* Delivery badge */}
-                        <div className="absolute top-3 right-3 flex items-center gap-1.5 bg-[#000666] text-white px-2.5 py-1 rounded-full text-[11px] font-bold shadow">
+                        <div className="absolute top-3 right-3 flex items-center gap-1.5 bg-orange-600 text-white px-2.5 py-1 rounded-full text-[11px] font-bold shadow">
                           <BsTruck size={11} />
                           {v.delivery}
                         </div>
-                        {/* Circular logo */}
-                        <div className="absolute -bottom-7 left-4 w-14 h-14 rounded-full bg-white border-[3px] border-white shadow-lg flex items-center justify-center text-[#000666] font-black text-base ring-1 ring-gray-100">
-                          {v.avatar}
+                        {/* Avatar — sits inside banner bottom-left, no overlap */}
+                        <div className="absolute bottom-3 left-4 w-12 h-12 rounded-xl overflow-hidden border-2 border-white/80 shadow-lg bg-orange-100 flex items-center justify-center">
+                          {v.image
+                            ? <img src={v.image} alt={v.name} className="w-full h-full object-cover" />
+                            : <span className="text-orange-700 font-black text-sm">{v.avatar}</span>
+                          }
+                        </div>
+                        {/* Vendor name on banner */}
+                        <div className="absolute bottom-3 left-20 right-3">
+                          <p className="text-white font-extrabold text-sm leading-tight clamp-1 drop-shadow">{v.name}</p>
+                          {v.verified && (
+                            <span className="inline-flex items-center gap-0.5 text-emerald-300 text-[10px] font-bold">
+                              <MdVerified size={10} /> Verified
+                            </span>
+                          )}
                         </div>
                       </div>
 
                       {/* Body */}
-                      <div className="pt-9 px-4 pb-4 flex flex-col flex-1">
+                      <div className="px-4 py-4 flex flex-col flex-1">
                         <div className="flex items-center gap-1.5 mb-0.5">
                           <h3 className="font-extrabold text-gray-900 text-base leading-tight">{v.name}</h3>
                           {v.verified && <MdVerified size={14} className="text-emerald-500 shrink-0" />}
@@ -286,7 +299,7 @@ export default function VendorPage() {
                       <button key={p} onClick={() => goPage(p)}
                         className={`w-10 h-10 rounded-xl text-sm font-bold transition-colors ${
                           page === p
-                            ? 'bg-[#000666] text-white shadow-md'
+                            ? 'bg-orange-600 text-white shadow-md'
                             : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
                         }`}>
                         {p}

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { FiHeart, FiStar, FiMinus, FiPlus, FiShoppingCart } from 'react-icons/fi';
 import { useCart } from '../context/CartContext';
 import { useLocale } from '../context/LocaleContext';
+import Img from './ui/Img';
 
 const badgeColors = {
   'Best Seller': 'bg-amber-500 text-white',
@@ -35,10 +36,9 @@ export default function ProductCard({ product }) {
 
         {/* ── Image ── */}
         <div className="relative bg-gray-50 overflow-hidden" style={{ aspectRatio: '1/1' }}>
-          <img
+          <Img
             src={product.image}
             alt={product.name}
-            loading="lazy"
             className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-500"
           />
 
@@ -75,10 +75,10 @@ export default function ProductCard({ product }) {
         <div className="p-3.5 flex flex-col flex-1">
 
           {/* Vendor */}
-          <p className="text-[10px] text-[#000666] font-bold uppercase tracking-widest mb-1 clamp-1">{product.vendor}</p>
+          <p className="text-[10px] text-orange-600 font-bold uppercase tracking-widest mb-1 clamp-1">{product.vendor}</p>
 
           {/* Name */}
-          <h3 className="text-sm font-semibold text-gray-900 clamp-2 leading-snug mb-3 group-hover:text-[#000666] transition-colors flex-1">
+          <h3 className="text-sm font-semibold text-gray-900 clamp-2 leading-snug mb-3 group-hover:text-orange-600 transition-colors flex-1">
             {product.name}
           </h3>
 
@@ -101,12 +101,12 @@ export default function ProductCard({ product }) {
             qty === 0 ? (
               <button
                 onClick={handleAdd}
-                className="w-full py-2.5 rounded-xl bg-[#000666] text-white text-xs font-bold hover:bg-indigo-900 transition-colors flex items-center justify-center gap-1.5 active:scale-[0.97]"
+                className="w-full py-2.5 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition-colors flex items-center justify-center gap-1.5 active:scale-[0.97]"
               >
                 <FiShoppingCart size={13} /> {t('addToCart')}
               </button>
             ) : (
-              <div className="flex items-center justify-between bg-[#000666] rounded-xl px-1.5 py-1.5">
+              <div className="flex items-center justify-between bg-orange-600 rounded-xl px-1.5 py-1.5">
                 <button
                   onClick={handleDec}
                   className="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/30 flex items-center justify-center text-white transition-colors active:scale-90"

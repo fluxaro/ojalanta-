@@ -71,6 +71,14 @@ const TRANSLATIONS = {
     settings: 'Settings', profile: 'Profile',
     // Product card
     outOfStock: 'Out of stock', addToCart: 'Add to Cart',
+    // Cart extras
+    saveForLater: 'Save for later', standardShipping: 'Standard Shipping',
+    expressShipping: 'Express Shipping', deliveryAddress: 'Delivery Address',
+    promoCode: 'Promo Code', estimatedTax: 'Estimated Tax',
+    change: 'Change', apply: 'Apply', enterCode: 'Enter code',
+    discountApplied: '10% discount applied!',
+    businessDays35: '3–5 Business Days', businessDays12: '1–2 Business Days',
+    shippingMethodFor: 'Shipping Method for',
   },
 
   Yoruba: {
@@ -122,6 +130,13 @@ const TRANSLATIONS = {
     dashboard: 'Pánẹ̀lì', orders: 'Awọn Aṣẹ', wishlist: 'Atokọ Ifẹ',
     settings: 'Eto', profile: 'Profaili',
     outOfStock: 'Ko si ni ọja', addToCart: 'Fi si Agbọn',
+    saveForLater: 'Fi pamọ fun nigbamii', standardShipping: 'Gbigbe Deede',
+    expressShipping: 'Gbigbe Iyara', deliveryAddress: 'Adirẹsi Ifijiṣẹ',
+    promoCode: 'Koodu Igbega', estimatedTax: 'Owo-ori Ifojusona',
+    change: 'Yipada', apply: 'Lo', enterCode: 'Tẹ koodu',
+    discountApplied: 'Ẹdinwo 10% ti lo!',
+    businessDays35: 'Ọjọ Iṣowo 3–5', businessDays12: 'Ọjọ Iṣowo 1–2',
+    shippingMethodFor: 'Ọna Gbigbe fun',
   },
 
   Igbo: {
@@ -173,6 +188,13 @@ const TRANSLATIONS = {
     dashboard: 'Deshbọọdụ', orders: 'Iwu', wishlist: 'Ndepụta Ifunanya',
     settings: 'Ntọala', profile: 'Profaịlụ',
     outOfStock: 'Apụtaghị n\'ahịa', addToCart: 'Tinye na Ụgbọ',
+    saveForLater: 'Chekwaa maka mgbe ọzọ', standardShipping: 'Nnyefe Ọkọlọtọ',
+    expressShipping: 'Nnyefe Ngwa Ngwa', deliveryAddress: 'Adreesị Nnyefe',
+    promoCode: 'Koodu Mgbasa', estimatedTax: 'Ụtụ Ọnụ Atụmatụ',
+    change: 'Gbanwee', apply: 'Tinye', enterCode: 'Tinye koodu',
+    discountApplied: 'Mbelata 10% etinyere!',
+    businessDays35: 'Ụbọchị Ọrụ 3–5', businessDays12: 'Ụbọchị Ọrụ 1–2',
+    shippingMethodFor: 'Ụzọ Nnyefe maka',
   },
 
   Hausa: {
@@ -224,6 +246,13 @@ const TRANSLATIONS = {
     dashboard: 'Dashboard', orders: 'Oda', wishlist: 'Jerin Buƙata',
     settings: 'Saiti', profile: 'Bayani',
     outOfStock: 'Ba a samu', addToCart: 'Ƙara zuwa Kwando',
+    saveForLater: 'Ajiye don daga baya', standardShipping: 'Jigilar Yau da Kullum',
+    expressShipping: 'Jigilar Gaggawa', deliveryAddress: 'Adireshin Isar da Kaya',
+    promoCode: 'Lambar Tallace-tallace', estimatedTax: 'Haraji da Aka Kiyasta',
+    change: 'Canza', apply: 'Aiwatar', enterCode: 'Shigar da lambar',
+    discountApplied: 'An yi rangwame 10%!',
+    businessDays35: 'Kwanaki 3–5 na Kasuwanci', businessDays12: 'Kwanaki 1–2 na Kasuwanci',
+    shippingMethodFor: 'Hanyar Jigilar Kaya don',
   },
 };
 

@@ -77,7 +77,7 @@ export default function LoginPage() {
 
       <main className="min-h-screen flex items-center justify-center p-4 md:p-12 pt-24 pb-12 relative overflow-hidden">
         {/* Background blobs */}
-        <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-indigo-100/40 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-orange-100/40 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-[-10%] left-[-5%] w-[600px] h-[600px] bg-emerald-100/30 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
@@ -92,7 +92,7 @@ export default function LoginPage() {
               <h2 className="text-3xl font-extrabold tracking-tight mb-4 leading-tight">
                 Your trusted<br />local marketplace
               </h2>
-              <p className="text-indigo-200 text-sm leading-relaxed max-w-xs">
+              <p className="text-orange-200 text-sm leading-relaxed max-w-xs">
                 Connect directly with verified independent sellers. Quality products, real people behind every store.
               </p>
             </div>
@@ -110,7 +110,7 @@ export default function LoginPage() {
                   </div>
                   <div>
                     <p className="text-sm font-bold text-white">{label}</p>
-                    <p className="text-xs text-indigo-300 mt-0.5">{desc}</p>
+                    <p className="text-xs text-orange-300 mt-0.5">{desc}</p>
                   </div>
                 </div>
               ))}
@@ -121,7 +121,7 @@ export default function LoginPage() {
               {[['50K+', 'Products'], ['2.4K+', 'Vendors'], ['180K+', 'Buyers']].map(([n, l]) => (
                 <div key={l} className="bg-white/10 rounded-xl p-3 text-center">
                   <p className="text-lg font-extrabold text-white">{n}</p>
-                  <p className="text-[10px] text-indigo-300 mt-0.5">{l}</p>
+                  <p className="text-[10px] text-orange-300 mt-0.5">{l}</p>
                 </div>
               ))}
             </div>
@@ -137,7 +137,7 @@ export default function LoginPage() {
               {[['login', t('signIn')], ['register', t('createAccount')]].map(([tab2, label]) => (
                 <button key={tab2} onClick={() => setTab(tab2)}
                   className={`px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${
-                    tab === tab2 ? 'bg-[#000666] text-white shadow-sm' : 'text-slate-500 hover:text-[#000666]'
+                    tab === tab2 ? 'bg-orange-600 text-white shadow-sm' : 'text-slate-500 hover:text-orange-600'
                   }`}>
                   {label}
                 </button>
@@ -186,19 +186,19 @@ export default function LoginPage() {
                         <FiMail size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                         <input type="email" placeholder="name@example.com"
                           value={loginEmail} onChange={e => setLoginEmail(e.target.value)}
-                          className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
+                          className="w-full pl-11 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 focus:bg-white transition-all text-sm outline-none" />
                       </div>
                     </div>
                     <div className="space-y-1.5">
                       <div className="flex justify-between items-center">
                         <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">Password</label>
-                        <a href="#" className="text-xs font-bold text-[#000666] hover:underline">Forgot password?</a>
+                        <a href="#" className="text-xs font-bold text-orange-600 hover:underline">Forgot password?</a>
                       </div>
                       <div className="relative">
                         <FiLock size={15} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
                         <input type={showPass ? 'text' : 'password'} placeholder="Enter your password"
                           value={loginPassword} onChange={e => setLoginPassword(e.target.value)}
-                          className="w-full pl-11 pr-11 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
+                          className="w-full pl-11 pr-11 py-3.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 focus:bg-white transition-all text-sm outline-none" />
                         <button type="button" onClick={() => setShowPass(!showPass)}
                           className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
                           {showPass ? <FiEyeOff size={15} /> : <FiEye size={15} />}
@@ -206,7 +206,7 @@ export default function LoginPage() {
                       </div>
                     </div>
                     <button type="submit" disabled={submitting}
-                      className="w-full py-4 bg-[#000666] text-white font-bold rounded-xl shadow-lg shadow-indigo-200 hover:bg-indigo-900 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                      className="w-full py-4 bg-orange-600 text-white font-bold rounded-xl shadow-lg shadow-orange-200 hover:bg-orange-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
                       {submitting ? 'Signing in…' : <> Sign In <FiArrowRight size={16} /> </>}
                     </button>
                   </form>
@@ -234,7 +234,7 @@ export default function LoginPage() {
                         <button key={r.val} onClick={() => setRole(r.val)}
                           className={`p-4 border-2 rounded-xl text-left transition-all ${
                             role === r.val
-                              ? 'border-[#000666] bg-indigo-50 text-[#000666]'
+                              ? 'border-orange-600 bg-orange-50 text-orange-600'
                               : 'border-slate-200 hover:border-slate-300 text-slate-600'
                           }`}>
                           <r.icon size={20} className="mb-2" />
@@ -255,35 +255,35 @@ export default function LoginPage() {
                       <div className="space-y-1.5">
                         <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Full Name</label>
                         <input type="text" placeholder="John Doe" value={regName} onChange={e => setRegName(e.target.value)}
-                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 focus:bg-white transition-all text-sm outline-none" />
                       </div>
                       <div className="space-y-1.5">
                         <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Email</label>
                         <input type="email" placeholder="john@example.com" value={regEmail} onChange={e => setRegEmail(e.target.value)}
-                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 focus:bg-white transition-all text-sm outline-none" />
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-1.5">
                         <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Password</label>
                         <input type="password" placeholder="Enter password" value={regPassword} onChange={e => setRegPassword(e.target.value)}
-                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 focus:bg-white transition-all text-sm outline-none" />
                       </div>
                       <div className="space-y-1.5">
                         <label className="text-xs font-bold text-slate-500 uppercase tracking-wider block">Confirm</label>
                         <input type="password" placeholder="Confirm password" value={regConfirm} onChange={e => setRegConfirm(e.target.value)}
-                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#000666]/20 focus:border-[#000666] focus:bg-white transition-all text-sm outline-none" />
+                          className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500/20 focus:border-orange-600 focus:bg-white transition-all text-sm outline-none" />
                       </div>
                     </div>
                     <div className="flex items-start gap-3 pt-1">
                       <input type="checkbox" checked={regAgree} onChange={e => setRegAgree(e.target.checked)}
-                        className="mt-1 w-4 h-4 rounded border-slate-300 accent-[#000666]" />
+                        className="mt-1 w-4 h-4 rounded border-slate-300 accent-[#ea580c]" />
                       <p className="text-xs text-slate-500 leading-relaxed">
-                        I agree to the <a href="#" className="text-[#000666] font-bold hover:underline">Terms of Service</a> and <a href="#" className="text-[#000666] font-bold hover:underline">Privacy Policy</a>.
+                        I agree to the <a href="#" className="text-orange-600 font-bold hover:underline">Terms of Service</a> and <a href="#" className="text-orange-600 font-bold hover:underline">Privacy Policy</a>.
                       </p>
                     </div>
                     <button type="submit" disabled={submitting}
-                      className="w-full py-4 bg-[#000666] text-white font-bold rounded-xl shadow-lg shadow-indigo-200 hover:bg-indigo-900 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                      className="w-full py-4 bg-orange-600 text-white font-bold rounded-xl shadow-lg shadow-orange-200 hover:bg-orange-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
                       {submitting ? 'Creating account…' : <> Create Account <FiArrowRight size={16} /> </>}
                     </button>
                   </form>
@@ -293,9 +293,9 @@ export default function LoginPage() {
 
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-4">
-                <a href="#" className="text-xs font-semibold text-slate-400 hover:text-[#000666] transition-colors">Privacy Policy</a>
+                <a href="#" className="text-xs font-semibold text-slate-400 hover:text-orange-600 transition-colors">Privacy Policy</a>
                 <span className="w-1 h-1 bg-slate-300 rounded-full" />
-                <a href="#" className="text-xs font-semibold text-slate-400 hover:text-[#000666] transition-colors">Support</a>
+                <a href="#" className="text-xs font-semibold text-slate-400 hover:text-orange-600 transition-colors">Support</a>
               </div>
               <p className="text-xs text-slate-400">© 2026 Ojalanta</p>
             </div>

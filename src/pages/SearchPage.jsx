@@ -11,6 +11,7 @@ import ProductCard from '../components/ProductCard';
 import { products as mockProducts, vendors as mockVendors, categories as mockCategories } from '../data/mockData';
 import { productsApi, vendorsApi, categoriesApi } from '../api';
 import { useLocale } from '../context/LocaleContext';
+import Img from '../components/ui/Img';
 
 const PER_PAGE = 12;
 
@@ -21,7 +22,7 @@ function FilterSection({ title, children, defaultOpen = true }) {
     <div className="border-b border-gray-100 pb-4 mb-4 last:border-0 last:mb-0 last:pb-0">
       <button onClick={() => setOpen(o => !o)}
         className="flex items-center justify-between w-full mb-3 group">
-        <p className="text-sm font-bold text-gray-900 group-hover:text-[#000666] transition-colors">{title}</p>
+        <p className="text-sm font-bold text-gray-900 group-hover:text-orange-600 transition-colors">{title}</p>
         {open ? <FiChevronUp size={14} className="text-gray-400" /> : <FiChevronDown size={14} className="text-gray-400" />}
       </button>
       {open && children}
@@ -145,7 +146,7 @@ export default function SearchPage() {
 
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 py-4 text-xs text-gray-400">
-          <Link to="/" className="hover:text-[#000666] transition-colors">{t('home')}</Link>
+          <Link to="/" className="hover:text-orange-600 transition-colors">{t('home')}</Link>
           <FiChevronRight size={11} />
           <span className="text-gray-700 font-semibold">Search Results</span>
         </nav>
@@ -169,7 +170,7 @@ export default function SearchPage() {
           ].map(t => (
             <button key={t.key} onClick={() => setActiveTab(t.key)}
               className={`px-5 py-3 text-sm font-bold border-b-2 -mb-px transition-colors ${
-                activeTab === t.key ? 'border-[#000666] text-[#000666]' : 'border-transparent text-gray-400 hover:text-gray-700'
+                activeTab === t.key ? 'border-orange-600 text-orange-600' : 'border-transparent text-gray-400 hover:text-gray-700'
               }`}>
               {t.label}
             </button>
@@ -188,7 +189,7 @@ export default function SearchPage() {
                     <FiSearch size={13} className="text-gray-500" /> Filters
                   </h2>
                   {activeTags.length > 0 && (
-                    <button onClick={clearAll} className="text-xs font-semibold text-[#000666] hover:underline">Clear All</button>
+                    <button onClick={clearAll} className="text-xs font-semibold text-orange-600 hover:underline">Clear All</button>
                   )}
                 </div>
 
@@ -199,8 +200,8 @@ export default function SearchPage() {
                       <label key={c.id || c.name} className="flex items-center gap-2 cursor-pointer group">
                         <input type="checkbox" checked={selectedCats.includes(c.name)}
                           onChange={() => { toggleCat(c.name); setPage(1); }}
-                          className="w-4 h-4 rounded border-gray-300 accent-[#000666]" />
-                        <span className={`text-sm flex-1 ${selectedCats.includes(c.name) ? 'font-bold text-[#000666]' : 'text-gray-600 group-hover:text-gray-900'}`}>
+                          className="w-4 h-4 rounded border-gray-300 accent-[#ea580c]" />
+                        <span className={`text-sm flex-1 ${selectedCats.includes(c.name) ? 'font-bold text-orange-600' : 'text-gray-600 group-hover:text-gray-900'}`}>
                           {c.name}
                         </span>
                       </label>
@@ -233,15 +234,15 @@ export default function SearchPage() {
                     <FiSearch size={12} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400" />
                     <input value={brandSearch} onChange={e => setBrandSearch(e.target.value)}
                       placeholder="Search brands"
-                      className="w-full pl-7 pr-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:border-[#000666]" />
+                      className="w-full pl-7 pr-3 py-1.5 text-xs border border-gray-200 rounded-lg bg-gray-50 focus:outline-none focus:border-orange-600" />
                   </div>
                   <div className="space-y-2 max-h-36 overflow-y-auto scroll-hide">
                     {filteredBrands.slice(0, 8).map(b => (
                       <label key={b} className="flex items-center gap-2 cursor-pointer group">
                         <input type="checkbox" checked={selectedBrands.includes(b)}
                           onChange={() => { toggleBrand(b); setPage(1); }}
-                          className="w-4 h-4 rounded border-gray-300 accent-[#000666]" />
-                        <span className={`text-sm flex-1 ${selectedBrands.includes(b) ? 'font-bold text-[#000666]' : 'text-gray-600'}`}>{b}</span>
+                          className="w-4 h-4 rounded border-gray-300 accent-[#ea580c]" />
+                        <span className={`text-sm flex-1 ${selectedBrands.includes(b) ? 'font-bold text-orange-600' : 'text-gray-600'}`}>{b}</span>
                       </label>
                     ))}
                   </div>
@@ -254,7 +255,7 @@ export default function SearchPage() {
                       <label key={r} className="flex items-center gap-2 cursor-pointer">
                         <input type="radio" name="rating" checked={minRating === r}
                           onChange={() => { setMinRating(r); setPage(1); }}
-                          className="w-4 h-4 accent-[#000666]" />
+                          className="w-4 h-4 accent-[#ea580c]" />
                         <div className="flex items-center gap-0.5">
                           {[1,2,3,4,5].map(s => (
                             <AiFillStar key={s} size={13} className={s <= r ? 'text-amber-400' : 'text-gray-300'} />
@@ -271,18 +272,18 @@ export default function SearchPage() {
                   <div className="space-y-2">
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={inStockOnly} onChange={e => { setInStockOnly(e.target.checked); setPage(1); }}
-                        className="w-4 h-4 rounded border-gray-300 accent-[#000666]" />
+                        className="w-4 h-4 rounded border-gray-300 accent-[#ea580c]" />
                       <span className="text-sm text-gray-600">In Stock</span>
                     </label>
                     <label className="flex items-center gap-2 cursor-pointer">
                       <input type="checkbox" checked={!inStockOnly} onChange={e => { setInStockOnly(!e.target.checked); setPage(1); }}
-                        className="w-4 h-4 rounded border-gray-300 accent-[#000666]" />
+                        className="w-4 h-4 rounded border-gray-300 accent-[#ea580c]" />
                       <span className="text-sm text-gray-600">Out of Stock</span>
                     </label>
                   </div>
                 </FilterSection>
 
-                <button className="w-full py-2.5 bg-[#000666] text-white rounded-xl font-bold text-sm hover:bg-indigo-900 transition-colors mt-2">
+                <button className="w-full py-2.5 bg-orange-600 text-white rounded-xl font-bold text-sm hover:bg-orange-700 transition-colors mt-2">
                   {t('browse')}
                 </button>
               </div>
@@ -296,17 +297,17 @@ export default function SearchPage() {
                 <div className="flex items-center gap-2">
                   <span className="text-sm text-gray-500">Sort by:</span>
                   <select value={sort} onChange={e => { setSort(e.target.value); setPage(1); }}
-                    className="px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white text-gray-700 focus:outline-none focus:border-[#000666]">
+                    className="px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white text-gray-700 focus:outline-none focus:border-orange-600">
                     {['Best Match', 'Price: Low', 'Price: High', 'Top Rated', 'Newest'].map(o => <option key={o}>{o}</option>)}
                   </select>
                 </div>
                 <div className="flex border border-gray-200 rounded-xl overflow-hidden">
                   <button onClick={() => setView('grid')}
-                    className={`p-2.5 transition-colors ${view === 'grid' ? 'bg-[#000666] text-white' : 'text-gray-400 hover:bg-gray-50'}`}>
+                    className={`p-2.5 transition-colors ${view === 'grid' ? 'bg-orange-600 text-white' : 'text-gray-400 hover:bg-gray-50'}`}>
                     <FiGrid size={15} />
                   </button>
                   <button onClick={() => setView('list')}
-                    className={`p-2.5 transition-colors ${view === 'list' ? 'bg-[#000666] text-white' : 'text-gray-400 hover:bg-gray-50'}`}>
+                    className={`p-2.5 transition-colors ${view === 'list' ? 'bg-orange-600 text-white' : 'text-gray-400 hover:bg-gray-50'}`}>
                     <FiList size={15} />
                   </button>
                 </div>
@@ -316,7 +317,7 @@ export default function SearchPage() {
               {activeTags.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-4">
                   {activeTags.map((tag, i) => (
-                    <span key={i} className="flex items-center gap-1.5 px-3 py-1 bg-indigo-50 text-[#000666] text-xs font-semibold rounded-full border border-indigo-100">
+                    <span key={i} className="flex items-center gap-1.5 px-3 py-1 bg-orange-50 text-orange-600 text-xs font-semibold rounded-full border border-orange-100">
                       {tag.label}
                       <button onClick={tag.clear} className="hover:text-red-500 transition-colors">
                         <FiX size={11} />
@@ -335,7 +336,7 @@ export default function SearchPage() {
                 <div className="text-center py-20 bg-white rounded-2xl border border-gray-100">
                   <FiSearch size={36} className="text-gray-200 mx-auto mb-4" />
                   <p className="text-gray-500 font-semibold mb-2">No products found</p>
-                  <button onClick={clearAll} className="text-sm text-[#000666] hover:underline">Clear all filters</button>
+                  <button onClick={clearAll} className="text-sm text-orange-600 hover:underline">Clear all filters</button>
                 </div>
               ) : view === 'grid' ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -347,11 +348,11 @@ export default function SearchPage() {
                     <Link key={p.id} to={`/product/${p.id}`}>
                       <div className="flex gap-4 bg-white rounded-2xl border border-gray-100 p-4 hover:shadow-md transition-shadow group">
                         <div className="w-24 h-24 rounded-xl overflow-hidden bg-gray-50 shrink-0">
-                          <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                          <Img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-[10px] font-bold text-[#000666] uppercase tracking-widest mb-0.5">{p.vendor}</p>
-                          <h3 className="font-bold text-gray-900 text-sm clamp-2 group-hover:text-[#000666] transition-colors">{p.name}</h3>
+                          <p className="text-[10px] font-bold text-orange-600 uppercase tracking-widest mb-0.5">{p.vendor}</p>
+                          <h3 className="font-bold text-gray-900 text-sm clamp-2 group-hover:text-orange-600 transition-colors">{p.name}</h3>
                           <div className="flex items-center gap-1 mt-1 mb-2">
                             {[1,2,3,4,5].map(s => <AiFillStar key={s} size={11} className={s <= Math.round(p.rating) ? 'text-amber-400' : 'text-gray-300'} />)}
                             <span className="text-xs text-gray-400 ml-1">({p.reviews})</span>
@@ -391,7 +392,7 @@ export default function SearchPage() {
                       ) : (
                         <button key={p} onClick={() => goPage(p)}
                           className={`w-10 h-10 rounded-xl text-sm font-bold transition-colors ${
-                            page === p ? 'bg-[#000666] text-white shadow-md' : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
+                            page === p ? 'bg-orange-600 text-white shadow-md' : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
                           }`}>
                           {p}
                         </button>
@@ -416,7 +417,7 @@ export default function SearchPage() {
               <Link key={v.id} to={`/vendor/${v.id}`}>
                 <div className="group bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-lg transition-all">
                   <div className="h-32 overflow-hidden bg-gray-100">
-                    <img src={v.cover || v.image} alt={v.name} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+                    <Img src={v.cover || v.image} alt={v.name} className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
                   </div>
                   <div className="p-4">
                     <h3 className="font-bold text-gray-900 text-sm mb-1">{v.name}</h3>
@@ -439,8 +440,8 @@ export default function SearchPage() {
               <div className="col-span-4 text-center py-20 text-gray-400">No categories found.</div>
             ) : catResults.map((c, i) => (
               <Link key={c.id || i} to={`/category/${c.id || i + 1}`}>
-                <div className="bg-white rounded-2xl border border-gray-100 p-5 text-center hover:border-indigo-200 hover:shadow-md transition-all group">
-                  <p className="font-bold text-gray-900 text-sm group-hover:text-[#000666] transition-colors">{c.name}</p>
+                <div className="bg-white rounded-2xl border border-gray-100 p-5 text-center hover:border-orange-200 hover:shadow-md transition-all group">
+                  <p className="font-bold text-gray-900 text-sm group-hover:text-orange-600 transition-colors">{c.name}</p>
                   {c.count && <p className="text-xs text-gray-400 mt-1">{c.count.toLocaleString()} products</p>}
                 </div>
               </Link>

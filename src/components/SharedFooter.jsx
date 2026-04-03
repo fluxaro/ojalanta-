@@ -57,7 +57,7 @@ export default function SharedFooter() {
   };
 
   return (
-    <footer className="bg-gradient-to-b from-[#000666] to-[#00044a] text-indigo-200">
+    <footer className="bg-gradient-to-b from-orange-900 to-orange-950 text-orange-200">
 
       {/* ── TRUST BAR ── */}
       <div className="border-b border-white/10">
@@ -70,7 +70,7 @@ export default function SharedFooter() {
                 </div>
                 <div>
                   <p className="text-white text-sm font-bold leading-tight">{title}</p>
-                  <p className="text-indigo-300 text-xs mt-0.5">{desc}</p>
+                  <p className="text-orange-300 text-xs mt-0.5">{desc}</p>
                 </div>
               </div>
             ))}
@@ -84,7 +84,7 @@ export default function SharedFooter() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h3 className="text-white text-xl font-extrabold mb-1">{t('subscribeNewsletter')}</h3>
-              <p className="text-indigo-300 text-sm">{t('subscribeDesc')}</p>
+              <p className="text-orange-300 text-sm">{t('subscribeDesc')}</p>
             </div>
             <form onSubmit={handleSubmit} className="flex gap-2 w-full md:w-auto">
               <input
@@ -92,11 +92,11 @@ export default function SharedFooter() {
                 value={email}
                 onChange={e => setEmail(e.target.value)}
                 placeholder={t('emailPlaceholder')}
-                className="flex-1 md:w-72 px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-indigo-300/60 focus:outline-none focus:border-white/40 transition-colors"
+                className="flex-1 md:w-72 px-4 py-3 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder-orange-300/60 focus:outline-none focus:border-white/40 transition-colors"
               />
               <button
                 type="submit"
-                className="px-5 py-3 bg-white text-[#000666] text-sm font-extrabold rounded-xl hover:bg-indigo-100 transition-all flex items-center gap-2 shrink-0 active:scale-[0.97]"
+                className="px-5 py-3 bg-white text-orange-600 text-sm font-extrabold rounded-xl hover:bg-orange-100 transition-all flex items-center gap-2 shrink-0 active:scale-[0.97]"
               >
                 {submitted ? '✓ Subscribed' : <>{t('subscribe')} <FiArrowRight size={14} /></>}
               </button>
@@ -114,7 +114,7 @@ export default function SharedFooter() {
             <Link to="/" className="inline-block mb-4">
               <Logo size="md" dark />
             </Link>
-            <p className="text-sm leading-relaxed text-indigo-300/70 mb-6 max-w-xs">
+            <p className="text-sm leading-relaxed text-orange-300/70 mb-6 max-w-xs">
               {t('footerDesc')}
             </p>
 
@@ -122,7 +122,7 @@ export default function SharedFooter() {
             <div className="flex gap-2.5 mb-8">
               {SOCIALS.map(({ Icon, href, label }) => (
                 <a key={label} href={href} aria-label={label}
-                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white border border-white/10 flex items-center justify-center text-indigo-200 hover:text-[#000666] transition-all">
+                  className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white border border-white/10 flex items-center justify-center text-orange-200 hover:text-orange-600 transition-all">
                   <Icon size={15} />
                 </a>
               ))}
@@ -131,24 +131,24 @@ export default function SharedFooter() {
             {/* Contact */}
             <ul className="space-y-3">
               <li>
-                <a href="mailto:support@ojalanta.com" className="flex items-center gap-2.5 text-sm text-indigo-300/70 hover:text-white transition-colors group">
+                <a href="mailto:support@ojalanta.com" className="flex items-center gap-2.5 text-sm text-orange-300/70 hover:text-white transition-colors group">
                   <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-colors">
-                    <FiMail size={13} className="text-indigo-200" />
+                    <FiMail size={13} className="text-orange-200" />
                   </div>
                   support@ojalanta.com
                 </a>
               </li>
               <li>
-                <a href="tel:+2348000000000" className="flex items-center gap-2.5 text-sm text-indigo-300/70 hover:text-white transition-colors group">
+                <a href="tel:+2348000000000" className="flex items-center gap-2.5 text-sm text-orange-300/70 hover:text-white transition-colors group">
                   <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 group-hover:bg-white/20 transition-colors">
-                    <FiPhone size={13} className="text-indigo-200" />
+                    <FiPhone size={13} className="text-orange-200" />
                   </div>
                   +234 800 000 0000
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 text-sm text-indigo-300/70">
+              <li className="flex items-start gap-2.5 text-sm text-orange-300/70">
                 <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
-                  <FiMapPin size={13} className="text-indigo-200" />
+                  <FiMapPin size={13} className="text-orange-200" />
                 </div>
                 42 Adeola Odeku St, Victoria Island, Lagos
               </li>
@@ -161,7 +161,7 @@ export default function SharedFooter() {
             <ul className="space-y-3">
               {LINKS.company.map(({ l, to }) => (
                 <li key={l}>
-                  <Link to={to} className="text-sm text-indigo-300/70 hover:text-white transition-colors flex items-center gap-1.5 group">
+                  <Link to={to} className="text-sm text-orange-300/70 hover:text-white transition-colors flex items-center gap-1.5 group">
                     <span className="w-0 group-hover:w-2 h-px bg-white transition-all duration-200 shrink-0" />
                     {l}
                   </Link>
@@ -176,7 +176,7 @@ export default function SharedFooter() {
             <ul className="space-y-3">
               {LINKS.shop.map(({ l, to }) => (
                 <li key={l}>
-                  <Link to={to} className="text-sm text-indigo-300/70 hover:text-white transition-colors flex items-center gap-1.5 group">
+                  <Link to={to} className="text-sm text-orange-300/70 hover:text-white transition-colors flex items-center gap-1.5 group">
                     <span className="w-0 group-hover:w-2 h-px bg-white transition-all duration-200 shrink-0" />
                     {l}
                   </Link>
@@ -191,7 +191,7 @@ export default function SharedFooter() {
             <ul className="space-y-3">
               {LINKS.support.map(({ l, to }) => (
                 <li key={l}>
-                  <Link to={to} className="text-sm text-indigo-300/70 hover:text-white transition-colors flex items-center gap-1.5 group">
+                  <Link to={to} className="text-sm text-orange-300/70 hover:text-white transition-colors flex items-center gap-1.5 group">
                     <span className="w-0 group-hover:w-2 h-px bg-white transition-all duration-200 shrink-0" />
                     {l}
                   </Link>
@@ -205,15 +205,15 @@ export default function SharedFooter() {
       {/* ── BOTTOM BAR ── */}
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-indigo-300/50 text-xs">{t('allRights')}</p>
+          <p className="text-orange-300/50 text-xs">{t('allRights')}</p>
           <div className="flex items-center gap-1 flex-wrap justify-center">
             {['Visa', 'Mastercard', 'Verve', 'PayStack', 'Flutterwave'].map(p => (
-              <span key={p} className="px-2.5 py-1 rounded-md bg-white/10 border border-white/10 text-[10px] font-bold text-indigo-200">
+              <span key={p} className="px-2.5 py-1 rounded-md bg-white/10 border border-white/10 text-[10px] font-bold text-orange-200">
                 {p}
               </span>
             ))}
           </div>
-          <div className="flex gap-5 text-xs text-indigo-300/50">
+          <div className="flex gap-5 text-xs text-orange-300/50">
             <a href="#" className="hover:text-white transition-colors">{t('privacy')}</a>
             <a href="#" className="hover:text-white transition-colors">{t('terms')}</a>
           </div>

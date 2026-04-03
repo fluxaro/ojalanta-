@@ -8,6 +8,7 @@ import SharedFooter from '../components/SharedFooter';
 import { useCart } from '../context/CartContext';
 import { vendors } from '../data/mockData';
 import { useLocale } from '../context/LocaleContext';
+import Img from '../components/ui/Img';
 
 export default function CartPage() {
   const { items, removeFromCart, updateQty, cartTotal } = useCart();
@@ -43,13 +44,13 @@ export default function CartPage() {
         <SharedNav />
         <main className="pt-16 pb-20 px-4 max-w-5xl mx-auto min-h-[60vh] flex items-center justify-center">
           <div className="text-center">
-            <div className="w-24 h-24 bg-indigo-50 rounded-3xl flex items-center justify-center mx-auto mb-5">
-              <FiShoppingBag size={40} className="text-[#000666]" />
+            <div className="w-24 h-24 bg-orange-50 rounded-3xl flex items-center justify-center mx-auto mb-5">
+              <FiShoppingBag size={40} className="text-orange-600" />
             </div>
             <h2 className="text-2xl font-extrabold text-gray-900 mb-2">{t('yourCart')}</h2>
             <p className="text-gray-400 mb-7 text-sm">{t('emptyCart')}</p>
             <Link to="/search"
-              className="inline-flex items-center gap-2 bg-[#000666] text-white px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-indigo-900 transition-colors shadow-lg shadow-indigo-200">
+              className="inline-flex items-center gap-2 bg-orange-600 text-white px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-orange-700 transition-colors shadow-lg shadow-orange-200">
               {t('continueShopping')} <FiArrowRight size={15} />
             </Link>
           </div>
@@ -67,7 +68,7 @@ export default function CartPage() {
 
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 py-5 text-sm text-gray-500">
-          <Link to="/" className="hover:text-[#000666] transition-colors">{t('home')}</Link>
+          <Link to="/" className="hover:text-orange-600 transition-colors">{t('home')}</Link>
           <FiChevronRight size={13} />
           <span className="text-gray-900 font-semibold">{t('yourCart')}</span>
         </nav>
@@ -94,9 +95,9 @@ export default function CartPage() {
                     className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm"
                   >
                     {/* Vendor header */}
-                    <div className="flex items-center justify-between px-5 py-3.5 border-b border-gray-100">
+                    <div className="flex items-center justify-between px-5 py-3.5 border-b border-orange-100 bg-orange-50/50">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-indigo-100 flex items-center justify-center text-[#000666] font-black text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-black text-xs shrink-0">
                           {vendor?.avatar || vName[0]}
                         </div>
                         <div className="flex items-center gap-1.5">
@@ -105,7 +106,7 @@ export default function CartPage() {
                         </div>
                       </div>
                       <Link to={`/vendor/${vendorId}`}
-                        className="text-xs font-bold text-[#000666] hover:underline">
+                        className="text-xs font-bold text-orange-600 hover:underline">
                         {t('visitStore')}
                       </Link>
                     </div>
@@ -117,7 +118,7 @@ export default function CartPage() {
                           {/* Image */}
                           <Link to={`/product/${item.id}`}
                             className="w-24 h-24 rounded-xl overflow-hidden bg-gray-50 shrink-0 block border border-gray-100">
-                            <img src={item.image} alt={item.name}
+                            <Img src={item.image} alt={item.name}
                               className="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
                           </Link>
 
@@ -126,7 +127,7 @@ export default function CartPage() {
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0 flex-1">
                                 <Link to={`/product/${item.id}`}>
-                                  <h3 className="font-bold text-gray-900 text-sm leading-snug hover:text-[#000666] transition-colors clamp-2 mb-1">
+                                  <h3 className="font-bold text-gray-900 text-sm leading-snug hover:text-orange-600 transition-colors clamp-2 mb-1">
                                     {item.name}
                                   </h3>
                                 </Link>
@@ -158,8 +159,8 @@ export default function CartPage() {
                                     <FiPlus size={12} />
                                   </button>
                                 </div>
-                                <button className="text-xs font-semibold text-[#000666] hover:underline">
-                                  Save for later
+                                <button className="text-xs font-semibold text-orange-600 hover:underline">
+                                  {t('saveForLater')}
                                 </button>
                               </div>
                               <div className="text-right">
@@ -177,9 +178,9 @@ export default function CartPage() {
                     </div>
 
                     {/* Shipping method for this vendor */}
-                    <div className="px-5 py-4 bg-gray-50 border-t border-gray-100">
+                    <div className="px-5 py-4 bg-orange-50/40 border-t border-orange-100">
                       <p className="text-xs font-bold text-gray-600 mb-3">
-                        Shipping Method for {vName.split(' ')[0]}
+                        {t('shippingMethodFor')} {vName.split(' ')[0]}
                       </p>
                       <div className="flex gap-3">
                         {/* Standard */}
@@ -187,17 +188,17 @@ export default function CartPage() {
                           onClick={() => setShippingMethods(p => ({ ...p, [vendorId]: 'standard' }))}
                           className={`flex-1 flex items-center justify-between px-4 py-3 rounded-xl border-2 transition-all text-left ${
                             method === 'standard'
-                              ? 'border-[#000666] bg-indigo-50'
+                              ? 'border-orange-600 bg-orange-50'
                               : 'border-gray-200 bg-white hover:border-gray-300'
                           }`}
                         >
                           <div className="flex items-center gap-2">
-                            <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${method === 'standard' ? 'border-[#000666]' : 'border-gray-300'}`}>
-                              {method === 'standard' && <div className="w-2 h-2 rounded-full bg-[#000666]" />}
+                            <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${method === 'standard' ? 'border-orange-600' : 'border-gray-300'}`}>
+                              {method === 'standard' && <div className="w-2 h-2 rounded-full bg-orange-600" />}
                             </div>
                             <div>
-                              <p className="text-xs font-bold text-gray-800">Standard Shipping</p>
-                              <p className="text-[10px] text-gray-400">3–5 Business Days</p>
+                              <p className="text-xs font-bold text-gray-800">{t('standardShipping')}</p>
+                              <p className="text-[10px] text-gray-400">{t('businessDays35')}</p>
                             </div>
                           </div>
                           <span className="text-xs font-extrabold text-emerald-600">Free</span>
@@ -208,17 +209,17 @@ export default function CartPage() {
                           onClick={() => setShippingMethods(p => ({ ...p, [vendorId]: 'express' }))}
                           className={`flex-1 flex items-center justify-between px-4 py-3 rounded-xl border-2 transition-all text-left ${
                             method === 'express'
-                              ? 'border-[#000666] bg-indigo-50'
+                              ? 'border-orange-600 bg-orange-50'
                               : 'border-gray-200 bg-white hover:border-gray-300'
                           }`}
                         >
                           <div className="flex items-center gap-2">
-                            <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${method === 'express' ? 'border-[#000666]' : 'border-gray-300'}`}>
-                              {method === 'express' && <div className="w-2 h-2 rounded-full bg-[#000666]" />}
+                            <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${method === 'express' ? 'border-orange-600' : 'border-gray-300'}`}>
+                              {method === 'express' && <div className="w-2 h-2 rounded-full bg-orange-600" />}
                             </div>
                             <div>
-                              <p className="text-xs font-bold text-gray-800">Express Shipping</p>
-                              <p className="text-[10px] text-gray-400">1–2 Business Days</p>
+                              <p className="text-xs font-bold text-gray-800">{t('expressShipping')}</p>
+                              <p className="text-[10px] text-gray-400">{t('businessDays12')}</p>
                             </div>
                           </div>
                           <span className="text-xs font-extrabold text-gray-800">$12.00</span>
@@ -232,7 +233,7 @@ export default function CartPage() {
 
             {/* Continue shopping */}
             <Link to="/search"
-              className="flex items-center justify-center gap-2 h-12 border-2 border-dashed border-gray-200 rounded-2xl text-sm font-semibold text-gray-400 hover:text-[#000666] hover:border-[#000666] transition-colors">
+              className="flex items-center justify-center gap-2 h-12 border-2 border-dashed border-gray-200 rounded-2xl text-sm font-semibold text-gray-400 hover:text-orange-600 hover:border-orange-600 transition-colors">
               ← {t('continueShopping')}
             </Link>
           </div>
@@ -251,8 +252,8 @@ export default function CartPage() {
                 {/* Delivery address */}
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-xs font-bold text-gray-700">Delivery Address</p>
-                    <button className="text-xs font-bold text-[#000666] hover:underline">Change</button>
+                    <p className="text-xs font-bold text-gray-700">{t('deliveryAddress')}</p>
+                    <button className="text-xs font-bold text-orange-600 hover:underline">{t('change')}</button>
                   </div>
                   <div className="flex items-start gap-2 bg-gray-50 rounded-xl p-3">
                     <FiMapPin size={14} className="text-gray-400 mt-0.5 shrink-0" />
@@ -269,22 +270,22 @@ export default function CartPage() {
 
                 {/* Promo code */}
                 <div>
-                  <p className="text-xs font-bold text-gray-700 mb-2">Promo Code</p>
+                  <p className="text-xs font-bold text-gray-700 mb-2">{t('promoCode')}</p>
                   <div className="flex gap-2">
                     <input
                       type="text"
                       value={coupon}
                       onChange={e => setCoupon(e.target.value)}
-                      placeholder="Enter code"
+                      placeholder={t('enterCode')}
                       disabled={couponApplied}
-                      className="flex-1 px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-[#000666] transition-colors bg-gray-50 disabled:opacity-60"
+                      className="flex-1 px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-orange-600 transition-colors bg-gray-50 disabled:opacity-60"
                     />
                     <button
                       onClick={handleCoupon}
                       disabled={couponApplied}
-                      className="px-4 py-2.5 bg-[#000666] text-white text-xs font-bold rounded-xl hover:bg-indigo-900 transition-colors disabled:opacity-50"
+                      className="px-4 py-2.5 bg-orange-600 text-white text-xs font-bold rounded-xl hover:bg-orange-700 transition-colors disabled:opacity-50"
                     >
-                      {couponApplied ? '✓' : 'Apply'}
+                      {couponApplied ? '✓' : t('apply')}
                     </button>
                   </div>
                   {couponApplied && (
@@ -309,7 +310,7 @@ export default function CartPage() {
                     <span className="font-semibold text-gray-800">{fmt(shipping)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-gray-500">Estimated Tax</span>
+                    <span className="text-gray-500">{t('estimatedTax')}</span>
                     <span className="font-semibold text-gray-800">{fmt(tax)}</span>
                   </div>
                 </div>
@@ -323,7 +324,7 @@ export default function CartPage() {
                 {/* CTA */}
                 <button
                   onClick={() => navigate('/login')}
-                  className="w-full bg-[#000666] text-white py-4 rounded-xl font-extrabold text-sm hover:bg-indigo-900 transition-all shadow-lg shadow-indigo-200 active:scale-[0.98] flex items-center justify-center gap-2 group"
+                  className="w-full bg-orange-600 text-white py-4 rounded-xl font-extrabold text-sm hover:bg-orange-700 transition-all shadow-lg shadow-orange-200 active:scale-[0.98] flex items-center justify-center gap-2 group"
                 >
                   {t('checkout')}
                 </button>

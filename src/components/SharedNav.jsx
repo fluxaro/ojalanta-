@@ -55,14 +55,14 @@ export default function SharedNav() {
   return (
     <>
       {/* ── TOP BAR ── */}
-      <div className="bg-[#000666] text-white text-xs">
+      <div className="bg-orange-600 text-white text-xs">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between gap-4">
           {/* Left — contact */}
           <div className="hidden sm:flex items-center gap-5">
-            <a href="tel:+2348000000000" className="flex items-center gap-1.5 text-indigo-200 hover:text-white transition-colors">
+            <a href="tel:+2348000000000" className="flex items-center gap-1.5 text-orange-200 hover:text-white transition-colors">
               <FiPhone size={11} /> +234 800 000 0000
             </a>
-            <a href="mailto:support@ojalanta.com" className="flex items-center gap-1.5 text-indigo-200 hover:text-white transition-colors">
+            <a href="mailto:support@ojalanta.com" className="flex items-center gap-1.5 text-orange-200 hover:text-white transition-colors">
               <FiMail size={11} /> support@ojalanta.com
             </a>
           </div>
@@ -72,18 +72,20 @@ export default function SharedNav() {
             <select
               value={language}
               onChange={e => setLanguage(e.target.value)}
-              className="bg-transparent text-indigo-200 text-xs border-none outline-none cursor-pointer hover:text-white"
+              className="bg-transparent text-orange-200 text-xs border-none outline-none cursor-pointer hover:text-white"
             >
               {LANGUAGES.map(l => <option key={l} className="text-gray-900">{l}</option>)}
             </select>
-            <span className="text-indigo-400">|</span>
+            <span className="text-orange-400">|</span>
+            {/* Currency selector commented out
             <select
               value={currency}
               onChange={e => setCurrency(e.target.value)}
-              className="bg-transparent text-indigo-200 text-xs border-none outline-none cursor-pointer hover:text-white"
+              className="bg-transparent text-orange-200 text-xs border-none outline-none cursor-pointer hover:text-white"
             >
               {Object.keys(RATES).map(c => <option key={c} className="text-gray-900">{c}</option>)}
             </select>
+            */}
           </div>
         </div>
       </div>
@@ -99,14 +101,14 @@ export default function SharedNav() {
             </Link>
 
             {/* Search bar — inline, desktop */}
-            <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-xl items-center bg-gray-100 rounded-xl overflow-hidden border border-transparent focus-within:border-[#000666] focus-within:bg-white transition-all">
+            <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-xl items-center bg-gray-100 rounded-xl overflow-hidden border border-transparent focus-within:border-orange-600 focus-within:bg-white transition-all">
               <input
                 value={q}
                 onChange={e => setQ(e.target.value)}
                 placeholder={t('searchPlaceholder')}
                 className="flex-1 px-4 py-2.5 text-sm bg-transparent outline-none text-gray-800 placeholder-gray-400"
               />
-              <button type="submit" className="px-4 py-2.5 text-gray-500 hover:text-[#000666] transition-colors">
+              <button type="submit" className="px-4 py-2.5 text-gray-500 hover:text-orange-600 transition-colors">
                 <FiSearch size={17} />
               </button>
             </form>
@@ -115,7 +117,7 @@ export default function SharedNav() {
             <div className="flex items-center gap-1 ml-auto">
 
               {/* Wishlist */}
-              <Link to="/dashboard" className="relative p-2 rounded-lg text-gray-500 hover:text-[#000666] hover:bg-gray-50 transition-colors hidden sm:flex">
+              <Link to="/dashboard" className="relative p-2 rounded-lg text-gray-500 hover:text-orange-600 hover:bg-gray-50 transition-colors hidden sm:flex">
                 <FiHeart size={19} />
               </Link>
 
@@ -124,7 +126,7 @@ export default function SharedNav() {
                 <div className="relative">
                   <FiShoppingBag size={20} />
                   {cartCount > 0 && (
-                    <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#000666] text-white text-[9px] font-bold flex items-center justify-center leading-none">
+                    <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-orange-600 text-white text-[9px] font-bold flex items-center justify-center leading-none">
                       {cartCount > 9 ? '9+' : cartCount}
                     </span>
                   )}
@@ -144,7 +146,7 @@ export default function SharedNav() {
                     onClick={() => setUserMenuOpen(o => !o)}
                     className="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-gray-50 transition-colors"
                   >
-                    <div className="w-8 h-8 rounded-full bg-[#000666] flex items-center justify-center text-white text-xs font-bold shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-orange-600 flex items-center justify-center text-white text-xs font-bold shrink-0">
                       {(user?.name || user?.email || 'U')[0].toUpperCase()}
                     </div>
                     <div className="hidden md:block text-left">
@@ -196,7 +198,7 @@ export default function SharedNav() {
               <Link key={l.to} to={l.to}
                 className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                   (l.to === '/' ? location.pathname === '/' : location.pathname.startsWith(l.to))
-                    ? 'text-[#000666] font-bold'
+                    ? 'text-orange-600 font-bold'
                     : 'text-gray-600 hover:text-gray-900 hover:bg-gray-50'
                 }`}>
                 {t(l.key)}
@@ -207,7 +209,7 @@ export default function SharedNav() {
             </Link>
             {!isAuthenticated && (
               <Link to="/login"
-                className="ml-2 px-4 py-1.5 bg-[#000666] text-white text-sm font-semibold rounded-lg hover:bg-indigo-900 transition-colors">
+                className="ml-2 px-4 py-1.5 bg-orange-600 text-white text-sm font-semibold rounded-lg hover:bg-orange-700 transition-colors">
                 {t('sellOnOjalanta')}
               </Link>
             )}
@@ -229,7 +231,7 @@ export default function SharedNav() {
                 {t(l.key)}
               </Link>
             ))}
-            <Link to="/login" className="block mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-center bg-[#000666] text-white">
+            <Link to="/login" className="block mt-2 px-3 py-2.5 rounded-lg text-sm font-semibold text-center bg-orange-600 text-white">
               {t('sellOnOjalanta')}
             </Link>
           </div>

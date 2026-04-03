@@ -155,43 +155,43 @@ export const products = [
 
   // ── Home & Living ─────────────────────────────────────────────────────────
   {
-    id: 16, name: 'Terracotta Pottery Vase Set', price: 89, originalPrice: null,
+    id: 16, name: 'Terracotta Pottery Vase Set', price: 89000, originalPrice: null,
     category: 'Home & Living', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.6, reviews: 432, badge: null, inStock: true,
     image: img('1578500351012-6a3d8a938b56'),
   },
   {
-    id: 17, name: 'Shea Butter Scented Candles', price: 48, originalPrice: null,
+    id: 17, name: 'Shea Butter Scented Candles', price: 48000, originalPrice: null,
     category: 'Home & Living', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.8, reviews: 1876, badge: null, inStock: true,
     image: img('1602143407151-7111542de6e8'),
   },
   {
-    id: 18, name: 'Kente Throw Blanket', price: 95, originalPrice: 125,
+    id: 18, name: 'Kente Throw Blanket', price: 95000, originalPrice: 125000,
     category: 'Home & Living', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.7, reviews: 654, badge: 'New', inStock: true,
     image: img('1555041469-a586c61ea9bc'),
   },
   {
-    id: 19, name: 'Iroko Wood Serving Board', price: 65, originalPrice: null,
+    id: 19, name: 'Iroko Wood Serving Board', price: 65000, originalPrice: null,
     category: 'Home & Living', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.5, reviews: 321, badge: null, inStock: true,
     image: img('1567620905732-2d1ec7ab7445'),
   },
   {
-    id: 20, name: 'Rattan Pendant Light', price: 135, originalPrice: 175,
+    id: 20, name: 'Rattan Pendant Light', price: 135000, originalPrice: 175000,
     category: 'Home & Living', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.8, reviews: 543, badge: 'Trending', inStock: true,
     image: img('1513506003901-1e6a35d44e4e'),
   },
   {
-    id: 21, name: 'Marble Coaster Set', price: 42, originalPrice: null,
+    id: 21, name: 'Marble Coaster Set', price: 42000, originalPrice: null,
     category: 'Home & Living', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.4, reviews: 234, badge: null, inStock: true,
     image: img('1600585154340-be6161a56a0c'),
   },
   {
-    id: 22, name: 'Handwoven Raffia Rug', price: 189, originalPrice: 240,
+    id: 22, name: 'Handwoven Raffia Rug', price: 189000, originalPrice: 240000,
     category: 'Home & Living', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.7, reviews: 432, badge: 'Sale', inStock: true,
     image: img('1555041469-a586c61ea9bc'),
@@ -199,37 +199,37 @@ export const products = [
 
   // ── Beauty ────────────────────────────────────────────────────────────────
   {
-    id: 23, name: 'Vitamin C Glow Serum', price: 65, originalPrice: 85,
+    id: 23, name: 'Vitamin C Glow Serum', price: 65000, originalPrice: 85000,
     category: 'Beauty', vendor: 'Zainab Beauty Lounge', vendorId: 4,
     rating: 4.9, reviews: 5621, badge: 'Trending', inStock: true,
     image: img('1596462502278-27bfdc403348'),
   },
   {
-    id: 24, name: 'Shea Butter Night Cream', price: 78, originalPrice: 98,
+    id: 24, name: 'Shea Butter Night Cream', price: 78000, originalPrice: 98000,
     category: 'Beauty', vendor: 'Zainab Beauty Lounge', vendorId: 4,
     rating: 4.6, reviews: 2341, badge: 'Sale', inStock: true,
-    image: img('1596462502278-27bfdc403348'),
+    image: img('1556228578-8c89e6adf883'),
   },
   {
-    id: 25, name: 'Black Soap Moisturiser', price: 55, originalPrice: 72,
+    id: 25, name: 'Black Soap Moisturiser', price: 55000, originalPrice: 72000,
     category: 'Beauty', vendor: 'Zainab Beauty Lounge', vendorId: 4,
     rating: 4.8, reviews: 1876, badge: null, inStock: true,
     image: img('1556228578-8c89e6adf883'),
   },
   {
-    id: 26, name: 'Rose Gold Facial Roller', price: 38, originalPrice: null,
+    id: 26, name: 'Rose Gold Facial Roller', price: 38000, originalPrice: null,
     category: 'Beauty', vendor: 'Zainab Beauty Lounge', vendorId: 4,
     rating: 4.5, reviews: 987, badge: 'New', inStock: true,
     image: img('1522335789203-aabd1fc54bc9'),
   },
   {
-    id: 27, name: 'SPF 50 Tinted Sunscreen', price: 42, originalPrice: 55,
+    id: 27, name: 'SPF 50 Tinted Sunscreen', price: 42000, originalPrice: 55000,
     category: 'Beauty', vendor: 'Zainab Beauty Lounge', vendorId: 4,
     rating: 4.7, reviews: 1432, badge: null, inStock: true,
-    image: img('1596462502278-27bfdc403348'),
+    image: img('1608248543803-ba4f8c70ae0b'),
   },
   {
-    id: 28, name: 'Turmeric Brightening Toner', price: 35, originalPrice: null,
+    id: 28, name: 'Turmeric Brightening Toner', price: 35000, originalPrice: null,
     category: 'Beauty', vendor: 'Zainab Beauty Lounge', vendorId: 4,
     rating: 4.6, reviews: 765, badge: null, inStock: true,
     image: img('1608248543803-ba4f8c70ae0b'),
@@ -237,37 +237,37 @@ export const products = [
 
   // ── Sports ────────────────────────────────────────────────────────────────
   {
-    id: 29, name: 'Ultra Boost Running Shoes', price: 220, originalPrice: 280,
+    id: 29, name: 'Ultra Boost Running Shoes', price: 220000, originalPrice: 280000,
     category: 'Sports', vendor: 'Emeka Sports Arena', vendorId: 5,
     rating: 4.7, reviews: 987, badge: null, inStock: false,
     image: img('1542291026-7eec264c27ff'),
   },
   {
-    id: 30, name: 'Yoga Mat Premium Cork', price: 95, originalPrice: 120,
+    id: 30, name: 'Yoga Mat Premium Cork', price: 95000, originalPrice: 120000,
     category: 'Sports', vendor: 'Emeka Sports Arena', vendorId: 5,
     rating: 4.9, reviews: 765, badge: null, inStock: true,
     image: img('1571019613454-1cb2f99b2d8b'),
   },
   {
-    id: 31, name: 'Resistance Band Set', price: 35, originalPrice: 45,
+    id: 31, name: 'Resistance Band Set', price: 35000, originalPrice: 45000,
     category: 'Sports', vendor: 'Emeka Sports Arena', vendorId: 5,
     rating: 4.5, reviews: 543, badge: 'Sale', inStock: true,
     image: img('1517836357463-d25dfeac3438'),
   },
   {
-    id: 32, name: 'Stainless Steel Water Bottle', price: 45, originalPrice: null,
+    id: 32, name: 'Stainless Steel Water Bottle', price: 45000, originalPrice: null,
     category: 'Sports', vendor: 'Emeka Sports Arena', vendorId: 5,
     rating: 4.8, reviews: 1234, badge: 'Best Seller', inStock: true,
     image: img('1602143407151-7111542de6e8'),
   },
   {
-    id: 33, name: 'Compression Running Tights', price: 75, originalPrice: 95,
+    id: 33, name: 'Compression Running Tights', price: 75000, originalPrice: 95000,
     category: 'Sports', vendor: 'Emeka Sports Arena', vendorId: 5,
     rating: 4.6, reviews: 432, badge: null, inStock: true,
     image: img('1571019613454-1cb2f99b2d8b'),
   },
   {
-    id: 34, name: 'Foam Roller Pro', price: 55, originalPrice: 70,
+    id: 34, name: 'Foam Roller Pro', price: 55000, originalPrice: 70000,
     category: 'Sports', vendor: 'Emeka Sports Arena', vendorId: 5,
     rating: 4.7, reviews: 321, badge: null, inStock: true,
     image: img('1517836357463-d25dfeac3438'),
@@ -275,31 +275,31 @@ export const products = [
 
   // ── Books ─────────────────────────────────────────────────────────────────
   {
-    id: 35, name: 'Things Fall Apart — Chinua Achebe', price: 18, originalPrice: 24,
+    id: 35, name: 'Things Fall Apart — Chinua Achebe', price: 18000, originalPrice: 24000,
     category: 'Books', vendor: 'Tunde Book Corner', vendorId: 6,
     rating: 4.9, reviews: 5432, badge: 'Best Seller', inStock: true,
     image: img('1481627834876-b7833e8f84c4'),
   },
   {
-    id: 36, name: 'Purple Hibiscus — Chimamanda Adichie', price: 16, originalPrice: 22,
+    id: 36, name: 'Purple Hibiscus — Chimamanda Adichie', price: 16000, originalPrice: 22000,
     category: 'Books', vendor: 'Tunde Book Corner', vendorId: 6,
     rating: 4.9, reviews: 4321, badge: 'Trending', inStock: true,
     image: img('1544947950-fa07a98d237f'),
   },
   {
-    id: 37, name: 'Half of a Yellow Sun', price: 15, originalPrice: null,
+    id: 37, name: 'Half of a Yellow Sun', price: 15000, originalPrice: null,
     category: 'Books', vendor: 'Tunde Book Corner', vendorId: 6,
     rating: 4.8, reviews: 2341, badge: null, inStock: true,
     image: img('1512820790803-83ca734da794'),
   },
   {
-    id: 38, name: 'Season of Migration to the North', price: 17, originalPrice: 22,
+    id: 38, name: 'Season of Migration to the North', price: 17000, originalPrice: 22000,
     category: 'Books', vendor: 'Tunde Book Corner', vendorId: 6,
     rating: 4.7, reviews: 1876, badge: null, inStock: true,
     image: img('1507003211169-0a1dd7228f2d'),
   },
   {
-    id: 39, name: 'Weep Not, Child — Ngugi wa Thiong\'o', price: 19, originalPrice: 26,
+    id: 39, name: 'Weep Not, Child — Ngugi wa Thiong\'o', price: 19000, originalPrice: 26000,
     category: 'Books', vendor: 'Tunde Book Corner', vendorId: 6,
     rating: 4.8, reviews: 1543, badge: 'Best Seller', inStock: true,
     image: img('1495446815901-a7297e633e8d'),
@@ -307,25 +307,25 @@ export const products = [
 
   // ── Watches ───────────────────────────────────────────────────────────────
   {
-    id: 40, name: 'Lagos Minimalist Watch', price: 185, originalPrice: 240,
+    id: 40, name: 'Lagos Minimalist Watch', price: 185000, originalPrice: 240000,
     category: 'Watches', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.8, reviews: 1234, badge: 'New', inStock: true,
     image: img('1523275335684-37898b6baf30'),
   },
   {
-    id: 41, name: 'Abuja Chronograph Steel', price: 420, originalPrice: 550,
+    id: 41, name: 'Abuja Chronograph Steel', price: 420000, originalPrice: 550000,
     category: 'Watches', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.9, reviews: 876, badge: null, inStock: true,
-    image: img('1523275335684-37898b6baf30'),
+    image: img('1614164185128-e4ec99c436d7'),
   },
   {
-    id: 42, name: 'Rose Gold Dress Watch', price: 295, originalPrice: 380,
+    id: 42, name: 'Rose Gold Dress Watch', price: 295000, originalPrice: 380000,
     category: 'Watches', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.7, reviews: 543, badge: 'Trending', inStock: true,
     image: img('1523275335684-37898b6baf30'),
   },
   {
-    id: 43, name: 'Diver Watch 200m', price: 380, originalPrice: 480,
+    id: 43, name: 'Diver Watch 200m', price: 380000, originalPrice: 480000,
     category: 'Watches', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.8, reviews: 432, badge: null, inStock: true,
     image: img('1614164185128-e4ec99c436d7'),
@@ -333,31 +333,31 @@ export const products = [
 
   // ── Food & Drinks ─────────────────────────────────────────────────────────
   {
-    id: 44, name: 'Zobo Hibiscus Drink Mix 500g', price: 28, originalPrice: null,
+    id: 44, name: 'Zobo Hibiscus Drink Mix 500g', price: 28000, originalPrice: null,
     category: 'Food & Drinks', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.8, reviews: 1543, badge: 'Best Seller', inStock: true,
     image: img('1495474472287-4d71bcdd2085'),
   },
   {
-    id: 45, name: 'Organic Moringa Powder', price: 35, originalPrice: 45,
+    id: 45, name: 'Organic Moringa Powder', price: 35000, originalPrice: 45000,
     category: 'Food & Drinks', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.7, reviews: 876, badge: null, inStock: true,
     image: img('1556679343-c7306c1976bc'),
   },
   {
-    id: 46, name: 'Kunu Spice Drink Kit', price: 55, originalPrice: 70,
+    id: 46, name: 'Kunu Spice Drink Kit', price: 55000, originalPrice: 70000,
     category: 'Food & Drinks', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.6, reviews: 543, badge: 'New', inStock: true,
     image: img('1509042239860-f550ce710b93'),
   },
   {
-    id: 47, name: 'Premium Honey Collection', price: 42, originalPrice: null,
+    id: 47, name: 'Premium Honey Collection', price: 42000, originalPrice: null,
     category: 'Food & Drinks', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.9, reviews: 765, badge: null, inStock: true,
     image: img('1495474472287-4d71bcdd2085'),
   },
   {
-    id: 48, name: 'Loose Leaf Zobo Tea Selection', price: 32, originalPrice: 42,
+    id: 48, name: 'Loose Leaf Zobo Tea Selection', price: 32000, originalPrice: 42000,
     category: 'Food & Drinks', vendor: 'Nkechi Home Decor', vendorId: 3,
     rating: 4.7, reviews: 432, badge: 'Sale', inStock: true,
     image: img('1556679343-c7306c1976bc'),
@@ -365,19 +365,19 @@ export const products = [
 
   // ── More Electronics ──────────────────────────────────────────────────────
   {
-    id: 49, name: 'Wireless Charging Pad', price: 45, originalPrice: 59,
+    id: 49, name: 'Wireless Charging Pad', price: 45000, originalPrice: 59000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.5, reviews: 654, badge: null, inStock: true,
     image: img('1583394838336-acd977736f90'),
   },
   {
-    id: 50, name: 'LED Desk Lamp Smart', price: 85, originalPrice: 110,
+    id: 50, name: 'LED Desk Lamp Smart', price: 85000, originalPrice: 110000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.7, reviews: 432, badge: 'New', inStock: true,
     image: img('1513506003901-1e6a35d44e4e'),
   },
   {
-    id: 51, name: 'Portable SSD 1TB', price: 115, originalPrice: 149,
+    id: 51, name: 'Portable SSD 1TB', price: 115000, originalPrice: 149000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.8, reviews: 1234, badge: 'Hot', inStock: true,
     image: img('1587829741301-dc798b83add3'),
@@ -389,19 +389,19 @@ export const products = [
     image: img('1526406915894-7bcd65f60845'),
   },
   {
-    id: 53, name: 'Monitor Light Bar', price: 55, originalPrice: null,
+    id: 53, name: 'Monitor Light Bar', price: 55000, originalPrice: null,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.7, reviews: 543, badge: null, inStock: true,
     image: img('1593642632559-0c6d3fc62b89'),
   },
   {
-    id: 54, name: 'Foldable Phone Stand', price: 25, originalPrice: 35,
+    id: 54, name: 'Foldable Phone Stand', price: 25000, originalPrice: 35000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.4, reviews: 321, badge: 'Sale', inStock: true,
     image: img('1558618666-fcd25c85cd64'),
   },
   {
-    id: 55, name: '4K Webcam Ultra HD', price: 199, originalPrice: 249,
+    id: 55, name: '4K Webcam Ultra HD', price: 199000, originalPrice: 249000,
     category: 'Electronics', vendor: 'Chukwuemeka Tech Hub', vendorId: 1,
     rating: 4.7, reviews: 1432, badge: 'Trending', inStock: true,
     image: img('1587829741301-dc798b83add3'),

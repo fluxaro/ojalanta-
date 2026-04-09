@@ -6,11 +6,11 @@ import { useLocale } from '../context/LocaleContext';
 import Img from './ui/Img';
 
 const badgeColors = {
-  'Best Seller': 'bg-amber-500 text-white',
+  'Best Seller': 'bg-[#FFAC1C] text-gray-900',
   'New':         'bg-emerald-500 text-white',
   'Sale':        'bg-red-500 text-white',
   'Trending':    'bg-violet-500 text-white',
-  'Hot':         'bg-orange-500 text-white',
+  'Hot':         'bg-[#FFAC1C] text-gray-900',
 };
 
 export default function ProductCard({ product }) {
@@ -75,10 +75,10 @@ export default function ProductCard({ product }) {
         <div className="p-3.5 flex flex-col flex-1">
 
           {/* Vendor */}
-          <p className="text-[10px] text-orange-600 font-bold uppercase tracking-widest mb-1 clamp-1">{product.vendor}</p>
+          <p className="text-[10px] text-[#FFAC1C] font-bold uppercase tracking-widest mb-1 clamp-1">{product.vendor}</p>
 
           {/* Name */}
-          <h3 className="text-sm font-semibold text-gray-900 clamp-2 leading-snug mb-3 group-hover:text-orange-600 transition-colors flex-1">
+          <h3 className="text-sm font-semibold text-gray-900 clamp-2 leading-snug mb-3 group-hover:text-[#FFAC1C] transition-colors flex-1">
             {product.name}
           </h3>
 
@@ -90,9 +90,9 @@ export default function ProductCard({ product }) {
                 <span className="text-xs text-gray-400 line-through">{fmt(product.originalPrice)}</span>
               )}
             </div>
-            <div className="flex items-center gap-1 bg-amber-50 px-2 py-0.5 rounded-full">
-              <FiStar size={10} className="text-amber-500 fill-amber-400" />
-              <span className="text-[11px] text-amber-700 font-bold">{product.rating}</span>
+            <div className="flex items-center gap-1 bg-[#fff8e6] px-2 py-0.5 rounded-full">
+              <FiStar size={10} className="text-[#FFAC1C] fill-[#FFAC1C]/70" />
+              <span className="text-[11px] text-[#e09800] font-bold">{product.rating}</span>
             </div>
           </div>
 
@@ -101,12 +101,12 @@ export default function ProductCard({ product }) {
             qty === 0 ? (
               <button
                 onClick={handleAdd}
-                className="w-full py-2.5 rounded-xl bg-orange-600 text-white text-xs font-bold hover:bg-orange-700 transition-colors flex items-center justify-center gap-1.5 active:scale-[0.97]"
+                className="w-full py-2.5 rounded-xl bg-[#FFAC1C] text-gray-900 text-xs font-bold hover:bg-[#e09800] transition-colors flex items-center justify-center gap-1.5 active:scale-[0.97]"
               >
                 <FiShoppingCart size={13} /> {t('addToCart')}
               </button>
             ) : (
-              <div className="flex items-center justify-between bg-orange-600 rounded-xl px-1.5 py-1.5">
+              <div className="flex items-center justify-between bg-[#FFAC1C] rounded-xl px-1.5 py-1.5">
                 <button
                   onClick={handleDec}
                   className="w-7 h-7 rounded-lg bg-white/15 hover:bg-white/30 flex items-center justify-center text-white transition-colors active:scale-90"

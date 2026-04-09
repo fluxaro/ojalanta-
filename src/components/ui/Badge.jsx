@@ -1,9 +1,9 @@
 const badgeColors = {
-  'Best Seller': 'bg-amber-500/20 text-amber-400 border-amber-500/30',
+  'Best Seller': 'bg-[#fff8e6]0/20 text-[#fcd34d] border-[#FFAC1C]/85/30',
   'New': 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
   'Sale': 'bg-red-500/20 text-red-400 border-red-500/30',
   'Trending': 'bg-[#6c47ff]/20 text-[#a78bfa] border-[#6c47ff]/30',
-  'Hot': 'bg-orange-500/20 text-orange-400 border-orange-500/30',
+  'Hot': 'bg-[#FFAC1C]/20 text-[#FFAC1C] border-[#FFAC1C]/30',
 };
 
 export default function Badge({ label, className = '' }) {

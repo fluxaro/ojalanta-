@@ -14,7 +14,7 @@ const LANGUAGES = ['English', 'Yoruba', 'Igbo', 'Hausa'];
 const TRANSLATIONS = {
   English: {
     // Nav
-    home: 'Home', shop: 'Shop', vendors: 'Vendors', categories: 'Categories',
+    home: 'Home', shop: 'Shop', stores: 'Stores', vendors: 'Vendors', categories: 'Categories',
     allVendors: 'All Vendors', sellOnOjalanta: 'Sell on Ojalanta',
     searchPlaceholder: 'Search for items...', search: 'Search',
     cart: 'Cart', hello: 'Hello,', signIn: 'Sign In',
@@ -82,7 +82,7 @@ const TRANSLATIONS = {
   },
 
   Yoruba: {
-    home: 'Ile', shop: 'Itaja', vendors: 'Awọn Olutaja', categories: 'Awọn Ẹka',
+    home: 'Ile', shop: 'Itaja', stores: 'Awọn Itaja', vendors: 'Awọn Olutaja', categories: 'Awọn Ẹka',
     allVendors: 'Gbogbo Olutaja', sellOnOjalanta: 'Ta lori Ojalanta',
     searchPlaceholder: 'Wa awọn nkan...', search: 'Wa',
     cart: 'Agbọn', hello: 'Ẹ káàbọ̀,', signIn: 'Wọlé',
@@ -140,7 +140,7 @@ const TRANSLATIONS = {
   },
 
   Igbo: {
-    home: 'Ụlọ', shop: 'Ahịa', vendors: 'Ndị Ọrịa', categories: 'Ụdị',
+    home: 'Ụlọ', shop: 'Ahịa', stores: 'Ụlọ Ahịa', vendors: 'Ndị Ọrịa', categories: 'Ụdị',
     allVendors: 'Ndị Ọrịa Niile', sellOnOjalanta: 'Ree na Ojalanta',
     searchPlaceholder: 'Chọọ ihe...', search: 'Chọọ',
     cart: 'Ụgbọ', hello: 'Nnọọ,', signIn: 'Banye',
@@ -198,7 +198,7 @@ const TRANSLATIONS = {
   },
 
   Hausa: {
-    home: 'Gida', shop: 'Shago', vendors: 'Masu Siyarwa', categories: 'Rukunoni',
+    home: 'Gida', shop: 'Shago', stores: 'Shaguna', vendors: 'Masu Siyarwa', categories: 'Rukunoni',
     allVendors: 'Duk Masu Siyarwa', sellOnOjalanta: 'Sayar a Ojalanta',
     searchPlaceholder: 'Nemi kayayyaki...', search: 'Nema',
     cart: 'Kwando', hello: 'Sannu,', signIn: 'Shiga',

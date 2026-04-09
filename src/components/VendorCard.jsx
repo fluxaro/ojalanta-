@@ -6,7 +6,7 @@ import Img from './ui/Img';
 export default function VendorCard({ vendor, index = 0 }) {
   return (
     <Link to={`/vendor/${vendor.id}`} className="group block h-full">
-      <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-orange-200 hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+      <div className="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:border-[#fde9a0] hover:shadow-xl transition-all duration-300 flex flex-col h-full">
 
         {/* ── Cover banner ── */}
         <div className="relative h-32 overflow-hidden bg-gray-100 shrink-0">
@@ -32,7 +32,7 @@ export default function VendorCard({ vendor, index = 0 }) {
           {/* Avatar + visit button row */}
           <div className="flex items-end justify-between -mt-8 mb-4">
             {/* Avatar */}
-            <div className="w-16 h-16 rounded-2xl bg-white border-[3px] border-white shadow-lg flex items-center justify-center text-orange-600 font-black text-xl ring-1 ring-gray-100 shrink-0 overflow-hidden">
+            <div className="w-16 h-16 rounded-2xl bg-white border-[3px] border-white shadow-lg flex items-center justify-center text-[#FFAC1C] font-black text-xl ring-1 ring-gray-100 shrink-0 overflow-hidden">
               {vendor.image ? (
                 <Img src={vendor.image} alt={vendor.name} className="w-full h-full object-cover" />
               ) : (
@@ -41,14 +41,14 @@ export default function VendorCard({ vendor, index = 0 }) {
             </div>
 
             {/* Visit store pill */}
-            <span className="flex items-center gap-1 text-xs font-bold text-orange-600 bg-orange-50 px-3 py-1.5 rounded-full group-hover:bg-orange-600 group-hover:text-white transition-all duration-200 shrink-0">
+            <span className="flex items-center gap-1 text-xs font-bold text-[#FFAC1C] bg-[#fff8e6] px-3 py-1.5 rounded-full group-hover:bg-[#FFAC1C] group-hover:text-gray-900 transition-all duration-200 shrink-0">
               Visit Store <FiArrowRight size={11} />
             </span>
           </div>
 
           {/* Name + verified */}
           <div className="flex items-center gap-1.5 mb-1">
-            <h3 className="font-extrabold text-gray-900 text-base leading-tight group-hover:text-orange-600 transition-colors">
+            <h3 className="font-extrabold text-gray-900 text-base leading-tight group-hover:text-[#FFAC1C] transition-colors">
               {vendor.name}
             </h3>
             {vendor.verified && (
@@ -65,7 +65,7 @@ export default function VendorCard({ vendor, index = 0 }) {
           <div className="flex items-center gap-3 pt-3 border-t border-gray-100">
             {/* Rating */}
             <div className="flex items-center gap-1">
-              <FiStar size={12} className="text-amber-400 fill-amber-400" />
+              <FiStar size={12} className="text-[#fcd34d] fill-[#FFAC1C]/70" />
               <span className="text-xs font-extrabold text-gray-800">{vendor.rating}</span>
             </div>
 
@@ -73,7 +73,7 @@ export default function VendorCard({ vendor, index = 0 }) {
 
             {/* Products */}
             <div className="flex items-center gap-1 text-xs text-gray-500">
-              <FiPackage size={11} className="text-orange-600" />
+              <FiPackage size={11} className="text-[#FFAC1C]" />
               <span className="font-semibold">{vendor.products}</span>
               <span>products</span>
             </div>

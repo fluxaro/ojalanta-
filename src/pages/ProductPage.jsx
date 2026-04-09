@@ -83,11 +83,11 @@ export default function ProductPage() {
       {/* ── BREADCRUMB — white strip ── */}
       <div className="bg-white border-b border-gray-100">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1.5 py-3.5 text-xs text-gray-400 flex-wrap">
-          <Link to="/" className="hover:text-orange-600 transition-colors">{t('home')}</Link>
+          <Link to="/" className="hover:text-[#FFAC1C] transition-colors">{t('home')}</Link>
           <FiChevronRight size={11} />
-          <Link to="/category/1" className="hover:text-orange-600 transition-colors">Categories</Link>
+          <Link to="/category/1" className="hover:text-[#FFAC1C] transition-colors">Categories</Link>
           <FiChevronRight size={11} />
-          <Link to={`/category/1`} className="hover:text-orange-600 transition-colors">{product.category}</Link>
+          <Link to={`/category/1`} className="hover:text-[#FFAC1C] transition-colors">{product.category}</Link>
           <FiChevronRight size={11} />
           <span className="text-gray-600 font-medium clamp-1">{product.name}</span>
         </nav>
@@ -130,7 +130,7 @@ export default function ProductPage() {
                   key={i}
                   onClick={() => setActiveImg(i)}
                   className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
-                    activeImg === i ? 'border-orange-600 shadow-md' : 'border-gray-200 hover:border-gray-400'
+                    activeImg === i ? 'border-[#FFAC1C] shadow-md' : 'border-gray-200 hover:border-gray-400'
                   }`}
                 >
                   <Img src={img} alt="" className="w-full h-full object-cover" />
@@ -148,7 +148,7 @@ export default function ProductPage() {
                 <MdVerified size={12} /> Official Vendor
               </span>
               {product.badge && (
-                <span className="px-2.5 py-1 rounded-full bg-orange-600 text-white text-[11px] font-bold">
+                <span className="px-2.5 py-1 rounded-full bg-[#FFAC1C] text-gray-900 text-[11px] font-bold">
                   {product.badge}
                 </span>
               )}
@@ -163,7 +163,7 @@ export default function ProductPage() {
             <div className="flex items-center gap-3 mb-5">
               <div className="flex items-center gap-0.5">
                 {[1,2,3,4,5].map(s => (
-                  <FiStar key={s} size={14} className={s <= Math.round(product.rating) ? 'text-amber-400 fill-amber-400' : 'text-gray-300'} />
+                  <FiStar key={s} size={14} className={s <= Math.round(product.rating) ? 'text-[#fcd34d] fill-[#FFAC1C]/70' : 'text-gray-300'} />
                 ))}
               </div>
               <span className="text-sm font-bold text-gray-700">{product.rating}</span>
@@ -189,7 +189,7 @@ export default function ProductPage() {
                 {['#1a1a2e', '#4a90d9', '#2d5a27'].map((color, i) => (
                   <button
                     key={color}
-                    className={`w-8 h-8 rounded-full border-2 transition-all ${i === 0 ? 'border-orange-600 scale-110 shadow-md' : 'border-transparent hover:border-gray-400'}`}
+                    className={`w-8 h-8 rounded-full border-2 transition-all ${i === 0 ? 'border-[#FFAC1C] scale-110 shadow-md' : 'border-transparent hover:border-gray-400'}`}
                     style={{ backgroundColor: color }}
                   />
                 ))}
@@ -223,7 +223,7 @@ export default function ProductPage() {
                 className={`flex-1 py-3.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.98] ${
                   added
                     ? 'bg-emerald-500 text-white'
-                    : 'bg-orange-600 text-white hover:bg-orange-700 shadow-lg shadow-orange-200'
+                    : 'bg-[#FFAC1C] text-gray-900 hover:bg-[#e09800]'
                 }`}
               >
                 <BsBagPlus size={16} />
@@ -231,7 +231,7 @@ export default function ProductPage() {
               </button>
               <button
                 onClick={handleBuyNow}
-                className="flex-1 py-3.5 rounded-xl font-bold text-sm border-2 border-orange-600 text-orange-600 hover:bg-orange-600 hover:text-white transition-all active:scale-[0.98]"
+                className="flex-1 py-3.5 rounded-xl font-bold text-sm border-2 border-[#FFAC1C] text-[#FFAC1C] hover:bg-[#FFAC1C] hover:text-gray-900 transition-all active:scale-[0.98]"
               >
                 Buy Now
               </button>
@@ -258,7 +258,7 @@ export default function ProductPage() {
             </div>
 
             {/* Share */}
-            <button className="flex items-center gap-2 text-xs text-gray-400 hover:text-orange-600 transition-colors self-start">
+            <button className="flex items-center gap-2 text-xs text-gray-400 hover:text-[#FFAC1C] transition-colors self-start">
               <FiShare2 size={14} /> Share this product
             </button>
           </div>
@@ -275,18 +275,18 @@ export default function ProductPage() {
           <div className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
             <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Sold By</p>
             <div className="flex items-center gap-4 mb-4">
-              <div className="w-14 h-14 rounded-2xl bg-orange-100 flex items-center justify-center text-orange-600 font-black text-lg shrink-0">
+              <div className="w-14 h-14 rounded-2xl bg-[#fef3c7] flex items-center justify-center text-[#FFAC1C] font-black text-lg shrink-0">
                 {vendor.avatar}
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-0.5">
-                  <Link to={`/vendor/${vendor.id}`} className="font-extrabold text-gray-900 hover:text-orange-600 transition-colors">
+                  <Link to={`/vendor/${vendor.id}`} className="font-extrabold text-gray-900 hover:text-[#FFAC1C] transition-colors">
                     {vendor.name}
                   </Link>
                   {vendor.verified && <MdVerified size={15} className="text-emerald-500 shrink-0" />}
                 </div>
                 <div className="flex items-center gap-1">
-                  <FiStar size={12} className="text-amber-400 fill-amber-400" />
+                  <FiStar size={12} className="text-[#fcd34d] fill-[#FFAC1C]/70" />
                   <span className="text-xs font-semibold text-gray-700">{vendor.rating}</span>
                   <span className="text-xs text-gray-400">· {vendor.sales.toLocaleString()} sales</span>
                 </div>
@@ -304,7 +304,7 @@ export default function ProductPage() {
             </div>
             <div className="flex gap-2">
               <Link to={`/vendor/${vendor.id}`} className="flex-1">
-                <button className="w-full py-2.5 border border-orange-600 text-orange-600 rounded-xl text-xs font-bold hover:bg-orange-600 hover:text-white transition-all">
+                <button className="w-full py-2.5 border border-[#FFAC1C] text-[#FFAC1C] rounded-xl text-xs font-bold hover:bg-[#FFAC1C] hover:text-gray-900 transition-all">
                   Visit Store
                 </button>
               </Link>
@@ -325,8 +325,8 @@ export default function ProductPage() {
                 { icon: BsBoxSeam,   title: 'Support 24/7', desc: 'Contact our support team anytime for assistance.' },
               ].map(({ icon: Icon, title, desc }) => (
                 <div key={title} className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-orange-50 flex items-center justify-center shrink-0 mt-0.5">
-                    <Icon size={15} className="text-orange-600" />
+                  <div className="w-9 h-9 rounded-xl bg-[#fff8e6] flex items-center justify-center shrink-0 mt-0.5">
+                    <Icon size={15} className="text-[#FFAC1C]" />
                   </div>
                   <div>
                     <p className="text-xs font-bold text-gray-800">{title}</p>
@@ -350,7 +350,7 @@ export default function ProductPage() {
                 onClick={() => setActiveTab(i)}
                 className={`px-6 py-3.5 text-sm font-bold whitespace-nowrap transition-colors border-b-2 -mb-px ${
                   activeTab === i
-                    ? 'border-orange-600 text-orange-600'
+                    ? 'border-[#FFAC1C] text-[#FFAC1C]'
                     : 'border-transparent text-gray-400 hover:text-gray-700'
                 }`}
               >
@@ -374,7 +374,7 @@ export default function ProductPage() {
                   'Backed by our 30-day buyer protection guarantee',
                 ].map(f => (
                   <div key={f} className="flex items-start gap-2 text-sm text-gray-600">
-                    <span className="text-orange-500 font-bold mt-0.5 shrink-0">›</span>
+                    <span className="text-[#FFAC1C] font-bold mt-0.5 shrink-0">›</span>
                     <span>{f}</span>
                   </div>
                 ))}
@@ -410,7 +410,7 @@ export default function ProductPage() {
                   <p className="text-5xl font-extrabold text-gray-900">{product.rating}</p>
                   <div className="flex justify-center gap-0.5 my-1">
                     {[1,2,3,4,5].map(s => (
-                      <FiStar key={s} size={14} className={s <= Math.round(product.rating) ? 'text-amber-400 fill-amber-400' : 'text-gray-300'} />
+                      <FiStar key={s} size={14} className={s <= Math.round(product.rating) ? 'text-[#fcd34d] fill-[#FFAC1C]/70' : 'text-gray-300'} />
                     ))}
                   </div>
                   <p className="text-xs text-gray-400">{product.reviews.toLocaleString()} reviews</p>
@@ -419,10 +419,10 @@ export default function ProductPage() {
                   {[5,4,3,2,1].map(star => (
                     <div key={star} className="flex items-center gap-2">
                       <span className="text-xs text-gray-500 w-3">{star}</span>
-                      <FiStar size={10} className="text-amber-400 fill-amber-400 shrink-0" />
+                      <FiStar size={10} className="text-[#fcd34d] fill-[#FFAC1C]/70 shrink-0" />
                       <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-amber-400 rounded-full"
+                          className="h-full bg-[#FFAC1C]/70 rounded-full"
                           style={{ width: `${star === 5 ? 72 : star === 4 ? 18 : star === 3 ? 6 : star === 2 ? 3 : 1}%` }}
                         />
                       </div>
@@ -437,7 +437,7 @@ export default function ProductPage() {
                 {reviews.map((r, i) => (
                   <div key={i} className="bg-gray-50 rounded-2xl p-5 border border-gray-100">
                     <div className="flex items-center gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-full bg-orange-600 flex items-center justify-center text-white font-bold text-sm shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-[#FFAC1C] flex items-center justify-center text-gray-900 font-bold text-sm shrink-0">
                         {r.avatar}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -445,7 +445,7 @@ export default function ProductPage() {
                         <div className="flex items-center gap-2">
                           <div className="flex gap-0.5">
                             {[1,2,3,4,5].map(s => (
-                              <FiStar key={s} size={10} className={s <= r.rating ? 'text-amber-400 fill-amber-400' : 'text-gray-300'} />
+                              <FiStar key={s} size={10} className={s <= r.rating ? 'text-[#fcd34d] fill-[#FFAC1C]/70' : 'text-gray-300'} />
                             ))}
                           </div>
                           <span className="text-[10px] text-gray-400">{r.date}</span>
@@ -467,7 +467,7 @@ export default function ProductPage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-extrabold text-gray-900">{t('youMightAlsoLike')}</h2>
-              <Link to="/search" className="text-sm font-semibold text-orange-600 hover:underline">{t('viewAll')}</Link>
+              <Link to="/search" className="text-sm font-semibold text-[#FFAC1C] hover:underline">{t('viewAll')}</Link>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
               {relatedProducts.map(p => (

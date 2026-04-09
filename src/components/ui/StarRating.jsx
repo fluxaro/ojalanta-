@@ -8,7 +8,7 @@ export default function StarRating({ rating, reviews, size = 14 }) {
           <Star
             key={i}
             size={size}
-            className={i <= Math.round(rating) ? 'text-amber-400 fill-amber-400' : 'text-white/20 fill-white/20'}
+            className={i <= Math.round(rating) ? 'text-[#fcd34d] fill-[#FFAC1C]/70' : 'text-white/20 fill-white/20'}
           />
         ))}
       </div>

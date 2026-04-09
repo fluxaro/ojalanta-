@@ -82,7 +82,7 @@ const navItems = [
 ];
 
 const statusConfig = {
-  processing: { label: 'Processing', color: 'text-amber-700 bg-amber-100',   dot: 'bg-amber-500'   },
+  processing: { label: 'Processing', color: 'text-[#e09800] bg-[#fef3c7]',   dot: 'bg-[#fff8e6]0'   },
   shipped:    { label: 'Shipped',    color: 'text-blue-700 bg-blue-100',     dot: 'bg-blue-500'    },
   delivered:  { label: 'Delivered',  color: 'text-emerald-700 bg-emerald-100', dot: 'bg-emerald-500' },
   cancelled:  { label: 'Cancelled',  color: 'text-red-700 bg-red-100',       dot: 'bg-red-500'     },
@@ -96,7 +96,7 @@ function Sidebar({ activeTab, setActiveTab, displayName, displayInitial, handleL
       <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sticky top-24">
         <div className="flex items-center gap-3 pb-4 border-b border-gray-100 mb-4">
           <div className="relative shrink-0">
-            <div className="w-11 h-11 rounded-full bg-orange-600 flex items-center justify-center text-white font-extrabold text-base">
+            <div className="w-11 h-11 rounded-full bg-[#FFAC1C] flex items-center justify-center text-gray-900 font-extrabold text-base">
               {displayInitial}
             </div>
             <span className="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-white" />
@@ -110,9 +110,9 @@ function Sidebar({ activeTab, setActiveTab, displayName, displayInitial, handleL
           {navItems.map(({ id, labelKey, icon: NavIcon }) => (
             <button key={id} onClick={() => setActiveTab(id)}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-left ${
-                activeTab === id ? 'bg-orange-50 text-orange-600 font-bold' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900 font-medium'
+                activeTab === id ? 'bg-[#fff8e6] text-[#FFAC1C] font-bold' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900 font-medium'
               }`}>
-              <NavIcon size={15} className={activeTab === id ? 'text-orange-600' : 'text-gray-400'} />
+              <NavIcon size={15} className={activeTab === id ? 'text-[#FFAC1C]' : 'text-gray-400'} />
               {t(labelKey)}
             </button>
           ))}
@@ -183,12 +183,12 @@ export default function CustomerDashboard() {
                   {orderTabs.map(t => (
                     <button key={t} onClick={() => setOrderTab(t)}
                       className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${
-                        orderTab === t ? 'bg-orange-600 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                        orderTab === t ? 'bg-[#FFAC1C] text-gray-900' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
                       }`}>{t}</button>
                   ))}
                   <div className="relative ml-auto shrink-0">
                     <FiSearch size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                    <input placeholder="Search order ID, product..." className="pl-8 pr-3 py-2 text-xs border border-gray-200 rounded-xl bg-gray-50 focus:outline-none focus:border-orange-600 w-48" />
+                    <input placeholder="Search order ID, product..." className="pl-8 pr-3 py-2 text-xs border border-gray-200 rounded-xl bg-gray-50 focus:outline-none focus:border-[#FFAC1C] w-48" />
                   </div>
                   <div className="flex items-center gap-1.5 px-3 py-2 border border-gray-200 rounded-xl text-xs text-gray-600 cursor-pointer hover:bg-gray-50 shrink-0">
                     <FiCalendar size={13} /> Last 30 Days <FiChevronDown size={12} />
@@ -206,20 +206,20 @@ export default function CustomerDashboard() {
                           <div className="flex items-center gap-4 text-xs text-gray-500">
                             <div><p className="font-bold text-gray-400 uppercase tracking-wider text-[10px]">Order Placed</p><p className="font-semibold text-gray-700 mt-0.5">{order.date}</p></div>
                             <div><p className="font-bold text-gray-400 uppercase tracking-wider text-[10px]">Total</p><p className="font-semibold text-gray-700 mt-0.5">${order.total.toFixed(2)}</p></div>
-                            <div><p className="font-bold text-gray-400 uppercase tracking-wider text-[10px]">Ship To</p><p className="font-semibold text-orange-600 mt-0.5 flex items-center gap-1">{order.shipTo} <FiChevronDown size={11} /></p></div>
+                            <div><p className="font-bold text-gray-400 uppercase tracking-wider text-[10px]">Ship To</p><p className="font-semibold text-[#FFAC1C] mt-0.5 flex items-center gap-1">{order.shipTo} <FiChevronDown size={11} /></p></div>
                           </div>
                           <div className="text-right">
                             <p className="text-xs text-gray-400">Order # <span className="font-bold text-gray-700">{order.id}</span></p>
                             <div className="flex items-center gap-2 mt-1.5 justify-end">
-                              <button className="text-xs font-semibold text-gray-500 hover:text-orange-600 border border-gray-200 px-3 py-1 rounded-lg transition-colors">Invoice</button>
-                              <button className="text-xs font-bold text-orange-600 border border-orange-600 px-3 py-1 rounded-lg hover:bg-orange-600 hover:text-white transition-all">View Details</button>
+                              <button className="text-xs font-semibold text-gray-500 hover:text-[#FFAC1C] border border-gray-200 px-3 py-1 rounded-lg transition-colors">Invoice</button>
+                              <button className="text-xs font-bold text-[#FFAC1C] border border-[#FFAC1C] px-3 py-1 rounded-lg hover:bg-[#FFAC1C] hover:text-gray-900 transition-all">View Details</button>
                             </div>
                           </div>
                         </div>
 
                         {/* Status bar */}
                         <div className={`flex items-center gap-2 px-4 py-2.5 rounded-xl mb-4 text-xs font-semibold ${
-                          order.status === 'delivered' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
+                          order.status === 'delivered' ? 'bg-emerald-50 text-emerald-700' : 'bg-[#fff8e6] text-[#e09800]'
                         }`}>
                           <span className={`w-2 h-2 rounded-full ${st.dot}`} />
                           {st.label} {order.delivery && `/ ${order.delivery}`}
@@ -230,7 +230,7 @@ export default function CustomerDashboard() {
                           <div key={vg.name} className="border border-gray-100 rounded-xl mb-3 overflow-hidden">
                             <div className="flex items-center justify-between px-4 py-2.5 bg-gray-50 border-b border-gray-100">
                               <div className="flex items-center gap-2">
-                                <div className="w-6 h-6 rounded-full bg-orange-600 flex items-center justify-center text-white text-[10px] font-black">{vg.name[0]}</div>
+                                <div className="w-6 h-6 rounded-full bg-[#FFAC1C] flex items-center justify-center text-gray-900 text-[10px] font-black">{vg.name[0]}</div>
                                 <span className="text-sm font-bold text-gray-800">{vg.name}</span>
                                 <span className="text-xs text-gray-400">{vg.items} {vg.items === 1 ? 'Item' : 'Items'}</span>
                               </div>
@@ -247,7 +247,7 @@ export default function CustomerDashboard() {
                                   </p>
                                   <p className="text-sm font-bold text-gray-900 mt-0.5">${p.price.toFixed(2)}</p>
                                 </div>
-                                <button className="text-xs font-bold text-orange-600 border border-orange-600 px-3 py-1.5 rounded-lg hover:bg-orange-600 hover:text-white transition-all shrink-0">
+                                <button className="text-xs font-bold text-[#FFAC1C] border border-[#FFAC1C] px-3 py-1.5 rounded-lg hover:bg-[#FFAC1C] hover:text-gray-900 transition-all shrink-0">
                                   Track Delivery
                                 </button>
                               </div>
@@ -259,8 +259,8 @@ export default function CustomerDashboard() {
                         {order.status === 'delivered' && (
                           <div className="flex items-center justify-end gap-2 mt-2">
                             <button className="text-xs font-semibold text-gray-500 border border-gray-200 px-3 py-1.5 rounded-lg hover:bg-gray-50 transition-colors">Return Item</button>
-                            <button className="text-xs font-bold text-white bg-orange-600 px-3 py-1.5 rounded-lg hover:bg-orange-700 transition-colors">Buy it again</button>
-                            <button className="text-xs font-bold text-orange-600 border border-orange-600 px-3 py-1.5 rounded-lg hover:bg-orange-600 hover:text-white transition-all">Write Review</button>
+                            <button className="text-xs font-bold text-gray-900 bg-[#FFAC1C] px-3 py-1.5 rounded-lg hover:bg-[#e09800] transition-colors">Buy it again</button>
+                            <button className="text-xs font-bold text-[#FFAC1C] border border-[#FFAC1C] px-3 py-1.5 rounded-lg hover:bg-[#FFAC1C] hover:text-gray-900 transition-all">Write Review</button>
                           </div>
                         )}
                       </div>
@@ -275,7 +275,7 @@ export default function CustomerDashboard() {
                   </button>
                   {[1,2,3].map(p => (
                     <button key={p} onClick={() => setOrderPage(p)}
-                      className={`w-9 h-9 rounded-xl text-sm font-bold transition-colors ${orderPage === p ? 'bg-orange-600 text-white' : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'}`}>
+                      className={`w-9 h-9 rounded-xl text-sm font-bold transition-colors ${orderPage === p ? 'bg-[#FFAC1C] text-gray-900' : 'border border-gray-200 bg-white text-gray-700 hover:bg-gray-50'}`}>
                       {p}
                     </button>
                   ))}
@@ -300,20 +300,20 @@ export default function CustomerDashboard() {
                         <span className="text-white/70 text-xs">Order #{mockOrders[0].id}</span>
                       </div>
                       <h2 className="text-3xl font-extrabold mb-1">Arriving Tomorrow</h2>
-                      <p className="text-orange-200 text-sm">Estimated delivery: May 18, 2024 by 8:00 PM</p>
+                      <p className="text-white/70 text-sm">Estimated delivery: May 18, 2024 by 8:00 PM</p>
                       <div className="flex gap-4 mt-5">
                         <div className="bg-white/10 rounded-xl px-4 py-3">
-                          <p className="text-[10px] text-orange-300 uppercase tracking-widest mb-1">Tracking Number</p>
+                          <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">Tracking Number</p>
                           <p className="font-bold text-sm flex items-center gap-1.5">LM03K8993 <FiChevronRight size={13} /></p>
                         </div>
                         <div className="bg-white/10 rounded-xl px-4 py-3">
-                          <p className="text-[10px] text-orange-300 uppercase tracking-widest mb-1">Carrier</p>
+                          <p className="text-[10px] text-white/60 uppercase tracking-widest mb-1">Carrier</p>
                           <p className="font-bold text-sm flex items-center gap-1.5"><FiTruck size={13} /> FedEx Express</p>
                         </div>
                       </div>
                     </div>
                     <div className="hidden md:block w-40 h-28 rounded-xl overflow-hidden bg-white/10 shrink-0 ml-4">
-                      <div className="w-full h-full bg-gradient-to-br from-orange-400/30 to-purple-400/30 flex items-center justify-center">
+                      <div className="w-full h-full bg-gradient-to-br from-[#FFAC1C]/70/30 to-purple-400/30 flex items-center justify-center">
                         <div className="text-center">
                           <span className="text-[10px] font-bold text-white/80 bg-emerald-500 px-2 py-0.5 rounded-full block mb-1">Live Tracking</span>
                           <p className="text-[10px] text-white/60">Delivery vehicle is 10.5km away</p>
@@ -327,7 +327,7 @@ export default function CustomerDashboard() {
                   {/* Tracking history */}
                   <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                     <h3 className="font-bold text-gray-900 mb-5 flex items-center gap-2">
-                      <FiTruck size={16} className="text-orange-600" /> Tracking History
+                      <FiTruck size={16} className="text-[#FFAC1C]" /> Tracking History
                     </h3>
                     <div className="relative">
                       <div className="absolute left-3 top-0 bottom-0 w-px bg-gray-200" />
@@ -335,12 +335,12 @@ export default function CustomerDashboard() {
                         {trackingSteps.map((step, i) => (
                           <div key={i} className="flex gap-4 relative">
                             <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 z-10 ${
-                              step.active ? 'border-orange-600 bg-orange-600' : step.done ? 'border-emerald-500 bg-emerald-500' : 'border-gray-300 bg-white'
+                              step.active ? 'border-[#FFAC1C] bg-[#FFAC1C]' : step.done ? 'border-emerald-500 bg-emerald-500' : 'border-gray-300 bg-white'
                             }`}>
                               {(step.done || step.active) && <div className="w-2 h-2 rounded-full bg-white" />}
                             </div>
                             <div className="flex-1 pb-1">
-                              <p className={`text-sm font-bold ${step.active ? 'text-orange-600' : step.done ? 'text-gray-900' : 'text-gray-400'}`}>{step.label}</p>
+                              <p className={`text-sm font-bold ${step.active ? 'text-[#FFAC1C]' : step.done ? 'text-gray-900' : 'text-gray-400'}`}>{step.label}</p>
                               {step.sub.split('\n').map((line, j) => (
                                 <p key={j} className="text-xs text-gray-400 mt-0.5">{line}</p>
                               ))}
@@ -353,7 +353,7 @@ export default function CustomerDashboard() {
                     {/* Delivery partner */}
                     <div className="mt-5 pt-4 border-t border-gray-100 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm">MR</div>
+                        <div className="w-10 h-10 rounded-full bg-[#fef3c7] flex items-center justify-center text-[#FFAC1C] font-bold text-sm">MR</div>
                         <div>
                           <p className="text-xs text-gray-400">Delivery Partner</p>
                           <p className="text-sm font-bold text-gray-900">Michael R.</p>
@@ -361,7 +361,7 @@ export default function CustomerDashboard() {
                       </div>
                       <div className="flex gap-2">
                         <button className="w-9 h-9 rounded-xl bg-gray-100 flex items-center justify-center text-gray-600 hover:bg-gray-200 transition-colors"><FiMessageSquare size={15} /></button>
-                        <button className="w-9 h-9 rounded-xl bg-orange-600 flex items-center justify-center text-white hover:bg-orange-700 transition-colors"><FiPhone size={15} /></button>
+                        <button className="w-9 h-9 rounded-xl bg-[#FFAC1C] flex items-center justify-center text-gray-900 hover:bg-[#e09800] transition-colors"><FiPhone size={15} /></button>
                       </div>
                     </div>
 
@@ -387,13 +387,13 @@ export default function CustomerDashboard() {
                       <div key={vi} className="mb-4 border border-gray-100 rounded-xl overflow-hidden">
                         <div className="flex items-center justify-between px-4 py-2.5 bg-gray-50">
                           <div className="flex items-center gap-2">
-                            <div className="w-6 h-6 rounded-full bg-orange-600 flex items-center justify-center text-white text-[10px] font-black">{vg.name[0]}</div>
+                            <div className="w-6 h-6 rounded-full bg-[#FFAC1C] flex items-center justify-center text-gray-900 text-[10px] font-black">{vg.name[0]}</div>
                             <div>
                               <p className="text-sm font-bold text-gray-800">{vg.name}</p>
                               <p className="text-[10px] text-gray-400">Package {vi + 1} of 2 • {vg.items} items</p>
                             </div>
                           </div>
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${vi === 0 ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${vi === 0 ? 'bg-blue-100 text-blue-700' : 'bg-[#fef3c7] text-[#e09800]'}`}>
                             {vi === 0 ? 'In Transit' : 'Processing'}
                           </span>
                         </div>
@@ -410,8 +410,8 @@ export default function CustomerDashboard() {
                           </div>
                         ))}
                         {vi === 1 && (
-                          <div className="px-4 py-2.5 bg-amber-50 border-t border-amber-100">
-                            <p className="text-[10px] text-amber-700 font-semibold flex items-center gap-1">
+                          <div className="px-4 py-2.5 bg-[#fff8e6] border-t border-[#fef3c7]">
+                            <p className="text-[10px] text-[#e09800] font-semibold flex items-center gap-1">
                               <FiClock size={11} /> Preparing for shipment — Estimated delivery: May 20 – May 22
                             </p>
                           </div>
@@ -423,9 +423,9 @@ export default function CustomerDashboard() {
                         </div>
                       </div>
                     ))}
-                    <div className="bg-orange-50 rounded-xl p-4 flex items-center justify-between">
+                    <div className="bg-[#fff8e6] rounded-xl p-4 flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-orange-600 flex items-center justify-center shrink-0">
+                        <div className="w-9 h-9 rounded-xl bg-[#FFAC1C] flex items-center justify-center shrink-0">
                           <FiAlertCircle size={15} className="text-white" />
                         </div>
                         <div>
@@ -433,7 +433,7 @@ export default function CustomerDashboard() {
                           <p className="text-xs text-gray-500">Our support team is available 24/7</p>
                         </div>
                       </div>
-                      <button className="text-xs font-bold text-orange-600 border border-orange-600 px-3 py-2 rounded-xl hover:bg-orange-600 hover:text-white transition-all shrink-0">
+                      <button className="text-xs font-bold text-[#FFAC1C] border border-[#FFAC1C] px-3 py-2 rounded-xl hover:bg-[#FFAC1C] hover:text-gray-900 transition-all shrink-0">
                         Contact Support
                       </button>
                     </div>
@@ -451,7 +451,7 @@ export default function CustomerDashboard() {
                     <p className="text-sm text-gray-400 mt-0.5">{wishlistItems.length} items saved to your list</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <select className="px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white text-gray-700 focus:outline-none focus:border-orange-600">
+                    <select className="px-3 py-2 text-sm border border-gray-200 rounded-xl bg-white text-gray-700 focus:outline-none focus:border-[#FFAC1C]">
                       <option>Recently Added</option><option>Price: Low to High</option><option>Price: High to Low</option>
                     </select>
                     <button className="w-9 h-9 border border-gray-200 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-50"><FiFilter size={14} /></button>
@@ -460,11 +460,11 @@ export default function CustomerDashboard() {
                 <div className="flex items-center gap-2 mb-6 flex-wrap">
                   {['All Items', 'Summer Wear', 'Sneakers'].map(f => (
                     <button key={f} onClick={() => setWishlistFilter(f)}
-                      className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-all ${wishlistFilter === f ? 'bg-orange-600 text-white border-orange-600' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'}`}>
+                      className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-all ${wishlistFilter === f ? 'bg-[#FFAC1C] text-gray-900 border-[#FFAC1C]' : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'}`}>
                       {f}
                     </button>
                   ))}
-                  <button className="flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-bold border border-dashed border-gray-300 text-gray-400 hover:border-orange-600 hover:text-orange-600 transition-colors">
+                  <button className="flex items-center gap-1 px-4 py-1.5 rounded-full text-xs font-bold border border-dashed border-gray-300 text-gray-400 hover:border-[#FFAC1C] hover:text-[#FFAC1C] transition-colors">
                     <FiPlus size={11} /> New List
                   </button>
                 </div>
@@ -480,7 +480,7 @@ export default function CustomerDashboard() {
                           </div>
                         )}
                         <button className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white shadow flex items-center justify-center">
-                          <FiHeart size={14} className="text-orange-600 fill-[#ea580c]" />
+                          <FiHeart size={14} className="text-[#FFAC1C] fill-[#FFAC1C]" />
                         </button>
                       </div>
                       <div className="p-4">
@@ -500,10 +500,10 @@ export default function CustomerDashboard() {
                         )}
                         {item.inStock && (
                           <div className="flex gap-2 mb-3">
-                            <select className="flex-1 px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:border-orange-600 bg-white text-gray-700">
+                            <select className="flex-1 px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:border-[#FFAC1C] bg-white text-gray-700">
                               <option>Size: M</option><option>Size: S</option><option>Size: L</option>
                             </select>
-                            <select className="flex-1 px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:border-orange-600 bg-white text-gray-700">
+                            <select className="flex-1 px-2 py-1.5 text-xs border border-gray-200 rounded-lg focus:outline-none focus:border-[#FFAC1C] bg-white text-gray-700">
                               <option>Color: Black</option><option>Color: Blue</option>
                             </select>
                           </div>
@@ -513,13 +513,13 @@ export default function CustomerDashboard() {
                             {!item.inStock ? 'Back in stock alert' : item.badge === 'PRICE DROP' ? 'Price drop alert' : 'Low stock alert'}
                           </p>
                           <button onClick={() => toggleAlert(item.id)}
-                            className={`relative w-10 h-5 rounded-full transition-colors ${alerts[item.id] ? 'bg-orange-600' : 'bg-gray-200'}`}>
+                            className={`relative w-10 h-5 rounded-full transition-colors ${alerts[item.id] ? 'bg-[#FFAC1C]' : 'bg-gray-200'}`}>
                             <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white shadow transition-all ${alerts[item.id] ? 'right-0.5' : 'left-0.5'}`} />
                           </button>
                         </div>
                         {item.inStock ? (
                           <button onClick={() => addToCart(products.find(p => p.id === item.id) || products[0])}
-                            className="w-full py-2.5 bg-orange-600 text-white rounded-xl text-xs font-extrabold hover:bg-orange-700 transition-colors flex items-center justify-center gap-2">
+                            className="w-full py-2.5 bg-[#FFAC1C] text-gray-900 rounded-xl text-xs font-extrabold hover:bg-[#e09800] transition-colors flex items-center justify-center gap-2">
                             <FiShoppingCart size={13} /> Move to Cart
                           </button>
                         ) : (
@@ -540,33 +540,33 @@ export default function CustomerDashboard() {
                     <h1 className="text-2xl font-extrabold text-gray-900">Account Settings</h1>
                     <p className="text-sm text-gray-400 mt-0.5">Manage your profile information and preferences</p>
                   </div>
-                  <button className="px-5 py-2.5 bg-orange-600 text-white rounded-xl text-sm font-bold hover:bg-orange-700 transition-colors">Save Changes</button>
+                  <button className="px-5 py-2.5 bg-[#FFAC1C] text-gray-900 rounded-xl text-sm font-bold hover:bg-[#e09800] transition-colors">Save Changes</button>
                 </div>
 
                 {/* Personal Info */}
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-                  <h2 className="font-bold text-gray-900 mb-5 flex items-center gap-2"><MdCreditCard size={16} className="text-orange-600" /> Personal Information</h2>
+                  <h2 className="font-bold text-gray-900 mb-5 flex items-center gap-2"><MdCreditCard size={16} className="text-[#FFAC1C]" /> Personal Information</h2>
                   <div className="flex items-start gap-6 mb-5">
                     <div className="text-center shrink-0">
-                      <div className="w-20 h-20 rounded-full bg-orange-600 flex items-center justify-center text-white font-extrabold text-3xl mb-2">{displayInitial}</div>
-                      <button className="text-xs font-bold text-orange-600 hover:underline">Change Photo</button>
+                      <div className="w-20 h-20 rounded-full bg-[#FFAC1C] flex items-center justify-center text-gray-900 font-extrabold text-3xl mb-2">{displayInitial}</div>
+                      <button className="text-xs font-bold text-[#FFAC1C] hover:underline">Change Photo</button>
                     </div>
                     <div className="flex-1 grid grid-cols-2 gap-4">
                       {[['FIRST NAME', 'text', displayName.split(' ')[0] || 'John'], ['LAST NAME', 'text', displayName.split(' ')[1] || 'Doe']].map(([label, type, val]) => (
                         <div key={label}>
                           <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-1.5">{label}</label>
-                          <input type={type} defaultValue={val} className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-orange-600 transition-colors" />
+                          <input type={type} defaultValue={val} className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-[#FFAC1C] transition-colors" />
                         </div>
                       ))}
                       <div>
                         <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-1.5">EMAIL ADDRESS</label>
-                        <input type="email" defaultValue={user?.email || 'john.doe@example.com'} className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-orange-600 transition-colors" />
+                        <input type="email" defaultValue={user?.email || 'john.doe@example.com'} className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-[#FFAC1C] transition-colors" />
                       </div>
                       <div>
                         <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-1.5">PHONE NUMBER</label>
                         <div className="flex gap-2">
-                          <select className="px-2 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-orange-600 w-16"><option>+1</option><option>+234</option></select>
-                          <input type="tel" defaultValue="202-555-0104" className="flex-1 px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-orange-600 transition-colors" />
+                          <select className="px-2 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-[#FFAC1C] w-16"><option>+1</option><option>+234</option></select>
+                          <input type="tel" defaultValue="202-555-0104" className="flex-1 px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-[#FFAC1C] transition-colors" />
                         </div>
                       </div>
                     </div>
@@ -576,17 +576,17 @@ export default function CustomerDashboard() {
                 <div className="grid md:grid-cols-2 gap-5">
                   {/* Preferences */}
                   <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-                    <h2 className="font-bold text-gray-900 mb-5 flex items-center gap-2"><FiGlobe size={15} className="text-orange-600" /> Preferences</h2>
+                    <h2 className="font-bold text-gray-900 mb-5 flex items-center gap-2"><FiGlobe size={15} className="text-[#FFAC1C]" /> Preferences</h2>
                     <div className="space-y-4">
                       <div>
                         <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-1.5">LANGUAGE</label>
-                        <select className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-orange-600">
+                        <select className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-[#FFAC1C]">
                           <option>English (US)</option><option>Yoruba</option><option>Igbo</option><option>Hausa</option>
                         </select>
                       </div>
                       <div>
                         <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-1.5">CURRENCY</label>
-                        <select className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-orange-600">
+                        <select className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-[#FFAC1C]">
                           <option>USD ($)</option><option>NGN (₦)</option><option>GBP (£)</option>
                         </select>
                       </div>
@@ -602,7 +602,7 @@ export default function CustomerDashboard() {
                               <p className="text-xs text-gray-400">{n.desc}</p>
                             </div>
                             <button onClick={() => n.set(v => !v)}
-                              className={`relative w-11 h-6 rounded-full transition-colors ${n.val ? 'bg-orange-600' : 'bg-gray-200'}`}>
+                              className={`relative w-11 h-6 rounded-full transition-colors ${n.val ? 'bg-[#FFAC1C]' : 'bg-gray-200'}`}>
                               <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition-all ${n.val ? 'right-0.5' : 'left-0.5'}`} />
                             </button>
                           </div>
@@ -613,13 +613,13 @@ export default function CustomerDashboard() {
 
                   {/* Security */}
                   <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
-                    <h2 className="font-bold text-gray-900 mb-5 flex items-center gap-2"><FiAlertCircle size={15} className="text-orange-600" /> Security</h2>
+                    <h2 className="font-bold text-gray-900 mb-5 flex items-center gap-2"><FiAlertCircle size={15} className="text-[#FFAC1C]" /> Security</h2>
                     <p className="text-sm font-bold text-gray-700 mb-3">Change Password</p>
                     <div className="space-y-3 mb-4">
                       <div>
                         <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-1.5">CURRENT PASSWORD</label>
                         <div className="relative">
-                          <input type={showPass ? 'text' : 'password'} defaultValue="password" className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-orange-600 pr-10" />
+                          <input type={showPass ? 'text' : 'password'} defaultValue="password" className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-[#FFAC1C] pr-10" />
                           <button onClick={() => setShowPass(v => !v)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
                             {showPass ? <FiEyeOff size={15} /> : <FiEye size={15} />}
                           </button>
@@ -627,7 +627,7 @@ export default function CustomerDashboard() {
                       </div>
                       <div>
                         <label className="text-[10px] font-bold text-gray-500 uppercase tracking-wider block mb-1.5">NEW PASSWORD</label>
-                        <input type="password" placeholder="Enter new password" className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-orange-600" />
+                        <input type="password" placeholder="Enter new password" className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm bg-gray-50 focus:outline-none focus:border-[#FFAC1C]" />
                       </div>
                     </div>
                     <button className="w-full py-2.5 border border-gray-200 rounded-xl text-sm font-bold text-gray-700 hover:bg-gray-50 transition-colors mb-5">Update Password</button>
@@ -645,23 +645,23 @@ export default function CustomerDashboard() {
                 {/* Payment Methods */}
                 <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6">
                   <div className="flex items-center justify-between mb-5">
-                    <h2 className="font-bold text-gray-900 flex items-center gap-2"><MdCreditCard size={16} className="text-orange-600" /> Payment Methods</h2>
-                    <button className="text-sm font-bold text-orange-600 hover:underline flex items-center gap-1"><FiPlus size={13} /> Add New</button>
+                    <h2 className="font-bold text-gray-900 flex items-center gap-2"><MdCreditCard size={16} className="text-[#FFAC1C]" /> Payment Methods</h2>
+                    <button className="text-sm font-bold text-[#FFAC1C] hover:underline flex items-center gap-1"><FiPlus size={13} /> Add New</button>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
                     {[
                       { brand: 'Visa', last4: '4242', expires: '12/25', default: true,  color: 'bg-blue-600' },
                       { brand: 'Mastercard', last4: '8899', expires: '08/24', default: false, color: 'bg-red-500' },
                     ].map(card => (
-                      <div key={card.last4} className={`border-2 rounded-2xl p-4 ${card.default ? 'border-orange-600' : 'border-gray-200'}`}>
+                      <div key={card.last4} className={`border-2 rounded-2xl p-4 ${card.default ? 'border-[#FFAC1C]' : 'border-gray-200'}`}>
                         <div className="flex items-center justify-between mb-3">
                           <div className={`w-10 h-7 rounded-md ${card.color} flex items-center justify-center text-white text-[10px] font-black`}>{card.brand.slice(0,4)}</div>
-                          {card.default && <span className="text-[10px] font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full">Default</span>}
+                          {card.default && <span className="text-[10px] font-bold text-[#FFAC1C] bg-[#fff8e6] px-2 py-0.5 rounded-full">Default</span>}
                         </div>
                         <p className="text-sm font-bold text-gray-900">{card.brand} ending in {card.last4}</p>
                         <p className="text-xs text-gray-400 mt-0.5">Expires {card.expires}</p>
                         <div className="flex gap-3 mt-3">
-                          <button className="text-xs font-semibold text-orange-600 hover:underline">Edit</button>
+                          <button className="text-xs font-semibold text-[#FFAC1C] hover:underline">Edit</button>
                           <button className="text-xs font-semibold text-red-500 hover:underline">Delete</button>
                           {!card.default && <button className="text-xs font-semibold text-gray-500 hover:underline ml-auto">Set Default</button>}
                         </div>
@@ -680,20 +680,20 @@ export default function CustomerDashboard() {
                     <h1 className="text-2xl font-extrabold text-gray-900">Saved Addresses</h1>
                     <p className="text-sm text-gray-400 mt-0.5">Manage your shipping and billing addresses</p>
                   </div>
-                  <button className="flex items-center gap-1.5 px-5 py-2.5 bg-orange-600 text-white rounded-xl text-sm font-bold hover:bg-orange-700 transition-colors">
+                  <button className="flex items-center gap-1.5 px-5 py-2.5 bg-[#FFAC1C] text-gray-900 rounded-xl text-sm font-bold hover:bg-[#e09800] transition-colors">
                     <FiPlus size={14} /> Add New Address
                   </button>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-5">
                   {savedAddresses.map(addr => (
-                    <div key={addr.id} className={`relative border-2 rounded-2xl p-5 ${addr.default ? 'border-orange-600' : 'border-gray-200'}`}>
+                    <div key={addr.id} className={`relative border-2 rounded-2xl p-5 ${addr.default ? 'border-[#FFAC1C]' : 'border-gray-200'}`}>
                       {addr.default && (
-                        <span className="absolute -top-3 left-4 bg-orange-600 text-white text-[10px] font-bold px-3 py-1 rounded-full">Default</span>
+                        <span className="absolute -top-3 left-4 bg-[#FFAC1C] text-gray-900 text-[10px] font-bold px-3 py-1 rounded-full">Default</span>
                       )}
                       <div className="flex items-start justify-between mb-3">
                         <div className="flex items-center gap-2">
-                          <div className="w-9 h-9 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
-                            <addr.icon size={15} className="text-orange-600" />
+                          <div className="w-9 h-9 rounded-xl bg-[#fff8e6] flex items-center justify-center shrink-0">
+                            <addr.icon size={15} className="text-[#FFAC1C]" />
                           </div>
                           <div>
                             <p className="font-bold text-gray-900 text-sm">{addr.label}</p>
@@ -726,7 +726,7 @@ export default function CustomerDashboard() {
                           ))}
                         </div>
                         {!addr.default && (
-                          <button className="text-xs font-bold text-orange-600 hover:underline">Set as Default</button>
+                          <button className="text-xs font-bold text-[#FFAC1C] hover:underline">Set as Default</button>
                         )}
                       </div>
                     </div>

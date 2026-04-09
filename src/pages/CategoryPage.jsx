@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   FiChevronRight, FiFilter, FiX, FiChevronDown, FiChevronUp,
@@ -16,7 +16,7 @@ import { useLocale } from '../context/LocaleContext';
 const bannerThemes = {
   'Electronics':   { from: '#0d1b5e', to: '#1a3a6e', accent: '#4ade80' },
   'Fashion':       { from: '#831843', to: '#be185d', accent: '#fbbf24' },
-  'Home & Living': { from: '#78350f', to: '#b45309', accent: '#86efac' },
+  'Home & Living': { from: '#b87800', to: '#e09800', accent: '#86efac' },
   'Beauty':        { from: '#4c1d95', to: '#7c3aed', accent: '#f9a8d4' },
   'Sports':        { from: '#064e3b', to: '#059669', accent: '#fde68a' },
   'Books':         { from: '#1e3a5f', to: '#0369a1', accent: '#fbbf24' },
@@ -45,7 +45,7 @@ function Section({ title, open, onToggle, children }) {
   return (
     <div className="border-b border-gray-100 pb-4 mb-4 last:border-0 last:mb-0 last:pb-0">
       <button onClick={onToggle} className="flex items-center justify-between w-full mb-3 group">
-        <p className="text-sm font-bold text-gray-900 group-hover:text-orange-600 transition-colors">{title}</p>
+        <p className="text-sm font-bold text-gray-900 group-hover:text-[#FFAC1C] transition-colors">{title}</p>
         {open ? <FiChevronUp size={14} className="text-gray-400" /> : <FiChevronDown size={14} className="text-gray-400" />}
       </button>
       {open && children}
@@ -119,29 +119,35 @@ export default function CategoryPage() {
       return (b.id || 0) - (a.id || 0);
     });
 
-  const all      = filtered.length ? filtered : allP.slice(0, 20);
-  const shown    = all.slice(0, visible);
-  const hasMore  = visible < all.length;
-  const actCount = [priceRange !== 0 || customMin || customMax, minRating > 0, selVendors.length > 0, inStock, onSale].filter(Boolean).length;
+  const shown    = filtered.slice(0, visible);
+  const hasMore  = visible < filtered.length;
+  const actCount = [
+    priceRange !== 0 || customMin !== '' || customMax !== '',
+    minRating > 0,
+    selVendors.length > 0,
+    inStock,
+    onSale,
+    search !== '',
+  ].filter(Boolean).length;
 
   const Sidebar = () => (
     <div>
       <div className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2">
-          <FiSliders size={15} className="text-orange-600" />
+          <FiSliders size={15} className="text-[#FFAC1C]" />
           <h2 className="font-extrabold text-gray-900 text-sm">Filters</h2>
           {actCount > 0 && (
-            <span className="w-5 h-5 rounded-full bg-orange-600 text-white text-[10px] font-bold flex items-center justify-center">{actCount}</span>
+            <span className="w-5 h-5 rounded-full bg-[#FFAC1C] text-gray-900 text-[10px] font-bold flex items-center justify-center">{actCount}</span>
           )}
         </div>
-        {actCount > 0 && <button onClick={clearAll} className="text-xs font-bold text-orange-600 hover:underline">Clear all</button>}
+        {actCount > 0 && <button onClick={clearAll} className="text-xs font-bold text-[#FFAC1C] hover:underline">Clear all</button>}
       </div>
 
       <div className="relative mb-5">
         <FiSearch size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
         <input value={search} onChange={e => { setSearch(e.target.value); setVisible(INITIAL); }}
           placeholder={`Search ${cat.name}...`}
-          className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-orange-400 bg-gray-50 transition-colors" />
+          className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-[#FFAC1C] bg-gray-50 transition-colors" />
       </div>
 
       <Section title="Price Range" open={sPrice} onToggle={() => setSPrice(o => !o)}>
@@ -150,8 +156,8 @@ export default function CategoryPage() {
             <label key={r.label} className="flex items-center gap-2 cursor-pointer group">
               <input type="radio" name="price" checked={priceRange === i && !customMin && !customMax}
                 onChange={() => { setPriceRange(i); setCustomMin(''); setCustomMax(''); setVisible(INITIAL); }}
-                className="w-4 h-4 accent-orange-600" />
-              <span className={`text-sm ${priceRange === i && !customMin && !customMax ? 'font-bold text-orange-600' : 'text-gray-600 group-hover:text-gray-900'}`}>{r.label}</span>
+                className="w-4 h-4 accent-[#FFAC1C]" />
+              <span className={`text-sm ${priceRange === i && !customMin && !customMax ? 'font-bold text-[#FFAC1C]' : 'text-gray-600 group-hover:text-gray-900'}`}>{r.label}</span>
             </label>
           ))}
         </div>
@@ -159,11 +165,11 @@ export default function CategoryPage() {
         <div className="flex items-center gap-2">
           <input type="number" placeholder="Min" value={customMin}
             onChange={e => { setCustomMin(e.target.value); setPriceRange(0); setVisible(INITIAL); }}
-            className="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:border-orange-400 bg-gray-50" />
+            className="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:border-[#FFAC1C] bg-gray-50" />
           <span className="text-gray-400 text-xs shrink-0">–</span>
           <input type="number" placeholder="Max" value={customMax}
             onChange={e => { setCustomMax(e.target.value); setPriceRange(0); setVisible(INITIAL); }}
-            className="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:border-orange-400 bg-gray-50" />
+            className="w-full px-3 py-2 text-xs border border-gray-200 rounded-lg focus:outline-none focus:border-[#FFAC1C] bg-gray-50" />
         </div>
       </Section>
 
@@ -173,13 +179,13 @@ export default function CategoryPage() {
             <label key={r} className="flex items-center gap-2 cursor-pointer">
               <input type="radio" name="rating" checked={minRating === r}
                 onChange={() => { setMinRating(r); setVisible(INITIAL); }}
-                className="w-4 h-4 accent-orange-600" />
+                className="w-4 h-4 accent-[#FFAC1C]" />
               {r === 0 ? (
                 <span className="text-sm text-gray-600">Any Rating</span>
               ) : (
                 <div className="flex items-center gap-1">
-                  {[1,2,3,4,5].map(s => <AiFillStar key={s} size={13} className={s <= r ? 'text-amber-400' : 'text-gray-200'} />)}
-                  <span className={`text-xs ml-1 ${minRating === r ? 'font-bold text-orange-600' : 'text-gray-500'}`}>{r}.0 & up</span>
+                  {[1,2,3,4,5].map(s => <AiFillStar key={s} size={13} className={s <= r ? 'text-[#fcd34d]' : 'text-gray-200'} />)}
+                  <span className={`text-xs ml-1 ${minRating === r ? 'font-bold text-[#FFAC1C]' : 'text-gray-500'}`}>{r}.0 & up</span>
                 </div>
               )}
             </label>
@@ -194,8 +200,8 @@ export default function CategoryPage() {
               <label key={v.id} className="flex items-center gap-2 cursor-pointer group">
                 <input type="checkbox" checked={selVendors.includes(v.id)}
                   onChange={() => { toggleV(v.id); setVisible(INITIAL); }}
-                  className="w-4 h-4 rounded accent-orange-600" />
-                <span className={`text-sm flex-1 ${selVendors.includes(v.id) ? 'font-bold text-orange-600' : 'text-gray-600 group-hover:text-gray-900'}`}>{v.name}</span>
+                  className="w-4 h-4 rounded accent-[#FFAC1C]" />
+                <span className={`text-sm flex-1 ${selVendors.includes(v.id) ? 'font-bold text-[#FFAC1C]' : 'text-gray-600 group-hover:text-gray-900'}`}>{v.name}</span>
                 <span className="text-xs text-gray-400">({allP.filter(p => p.vendorId === v.id && p.category === cat.name).length})</span>
               </label>
             ))}
@@ -206,11 +212,11 @@ export default function CategoryPage() {
       <Section title="Availability" open={sAvail} onToggle={() => setSAvail(o => !o)}>
         <div className="space-y-2.5">
           <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={inStock} onChange={e => { setInStock(e.target.checked); setVisible(INITIAL); }} className="w-4 h-4 rounded accent-orange-600" />
+            <input type="checkbox" checked={inStock} onChange={e => { setInStock(e.target.checked); setVisible(INITIAL); }} className="w-4 h-4 rounded accent-[#FFAC1C]" />
             <span className="text-sm text-gray-600">In Stock Only</span>
           </label>
           <label className="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" checked={onSale} onChange={e => { setOnSale(e.target.checked); setVisible(INITIAL); }} className="w-4 h-4 rounded accent-orange-600" />
+            <input type="checkbox" checked={onSale} onChange={e => { setOnSale(e.target.checked); setVisible(INITIAL); }} className="w-4 h-4 rounded accent-[#FFAC1C]" />
             <span className="text-sm text-gray-600">On Sale</span>
           </label>
         </div>
@@ -231,8 +237,8 @@ export default function CategoryPage() {
               <button onClick={() => setDrawer(false)} className="p-1.5 rounded-lg hover:bg-gray-100"><FiX size={18} /></button>
             </div>
             <Sidebar />
-            <button onClick={() => setDrawer(false)} className="w-full mt-6 py-3 bg-orange-600 text-white font-bold rounded-xl hover:bg-orange-700 transition-colors">
-              Show {all.length} Results
+            <button onClick={() => setDrawer(false)} className="w-full mt-6 py-3 bg-[#FFAC1C] text-gray-900 font-bold rounded-xl hover:bg-[#e09800] transition-colors">
+              Show {filtered.length} Results
             </button>
           </div>
         </div>
@@ -240,7 +246,7 @@ export default function CategoryPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 pb-20">
         <nav className="flex items-center gap-1.5 py-4 text-xs text-gray-400">
-          <Link to="/" className="hover:text-orange-600 transition-colors">Home</Link>
+          <Link to="/" className="hover:text-[#FFAC1C] transition-colors">Home</Link>
           <FiChevronRight size={11} />
           <span className="text-gray-700 font-semibold">{cat.name}</span>
         </nav>
@@ -259,9 +265,9 @@ export default function CategoryPage() {
               <span className="text-white/60 text-sm">{cat.count?.toLocaleString()} products</span>
             </div>
           </div>
-          {all[0] && (
+          {filtered[0] && (
             <div className="hidden md:block absolute right-0 top-0 bottom-0 w-[40%]">
-              <Img src={all[0].image} alt={cat.name} className="w-full h-full object-cover opacity-70"
+              <Img src={filtered[0].image} alt={cat.name} className="w-full h-full object-cover opacity-70"
                 style={{ maskImage: 'linear-gradient(to right, transparent 0%, black 35%)', WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 35%)' }} />
             </div>
           )}
@@ -278,20 +284,20 @@ export default function CategoryPage() {
             <div className="flex items-center justify-between gap-3 mb-5 flex-wrap">
               <div className="flex items-center gap-2">
                 <button onClick={() => setDrawer(true)}
-                  className="lg:hidden flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 hover:border-orange-400 transition-colors">
+                  className="lg:hidden flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-gray-200 bg-white text-sm font-semibold text-gray-700 hover:border-[#FFAC1C] transition-colors">
                   <FiFilter size={14} /> Filters
-                  {actCount > 0 && <span className="w-4 h-4 rounded-full bg-orange-600 text-white text-[9px] font-bold flex items-center justify-center">{actCount}</span>}
+                  {actCount > 0 && <span className="w-4 h-4 rounded-full bg-[#FFAC1C] text-gray-900 text-[9px] font-bold flex items-center justify-center">{actCount}</span>}
                 </button>
-                <p className="text-sm text-gray-500"><span className="font-bold text-gray-900">{all.length}</span> products</p>
+                <p className="text-sm text-gray-500"><span className="font-bold text-gray-900">{filtered.length}</span> products</p>
               </div>
               <div className="flex items-center gap-2">
                 <select value={sort} onChange={e => { setSort(e.target.value); setVisible(INITIAL); }}
-                  className="px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-orange-400 bg-white text-gray-700">
+                  className="px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-[#FFAC1C] bg-white text-gray-700">
                   {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
                 </select>
                 <div className="flex border border-gray-200 rounded-xl overflow-hidden">
-                  <button onClick={() => setView('grid')} className={`p-2.5 transition-colors ${view === 'grid' ? 'bg-orange-600 text-white' : 'text-gray-400 hover:bg-gray-50'}`}><FiGrid size={15} /></button>
-                  <button onClick={() => setView('list')} className={`p-2.5 transition-colors ${view === 'list' ? 'bg-orange-600 text-white' : 'text-gray-400 hover:bg-gray-50'}`}><FiList size={15} /></button>
+                  <button onClick={() => setView('grid')} className={`p-2.5 transition-colors ${view === 'grid' ? 'bg-[#FFAC1C] text-gray-900' : 'text-gray-400 hover:bg-gray-50'}`}><FiGrid size={15} /></button>
+                  <button onClick={() => setView('list')} className={`p-2.5 transition-colors ${view === 'list' ? 'bg-[#FFAC1C] text-gray-900' : 'text-gray-400 hover:bg-gray-50'}`}><FiList size={15} /></button>
                 </div>
               </div>
             </div>
@@ -299,30 +305,30 @@ export default function CategoryPage() {
             {actCount > 0 && (
               <div className="flex flex-wrap gap-2 mb-4">
                 {priceRange !== 0 && !customMin && !customMax && (
-                  <span className="flex items-center gap-1.5 px-3 py-1 bg-orange-50 text-orange-700 text-xs font-semibold rounded-full border border-orange-200">
+                  <span className="flex items-center gap-1.5 px-3 py-1 bg-[#fff8e6] text-[#e09800] text-xs font-semibold rounded-full border border-[#fde9a0]">
                     {PRICE_RANGES[priceRange].label} <button onClick={() => setPriceRange(0)}><FiX size={11} /></button>
                   </span>
                 )}
                 {(customMin || customMax) && (
-                  <span className="flex items-center gap-1.5 px-3 py-1 bg-orange-50 text-orange-700 text-xs font-semibold rounded-full border border-orange-200">
+                  <span className="flex items-center gap-1.5 px-3 py-1 bg-[#fff8e6] text-[#e09800] text-xs font-semibold rounded-full border border-[#fde9a0]">
                     ₦{customMin||'0'} – ₦{customMax||'∞'} <button onClick={() => { setCustomMin(''); setCustomMax(''); }}><FiX size={11} /></button>
                   </span>
                 )}
                 {minRating > 0 && (
-                  <span className="flex items-center gap-1.5 px-3 py-1 bg-orange-50 text-orange-700 text-xs font-semibold rounded-full border border-orange-200">
+                  <span className="flex items-center gap-1.5 px-3 py-1 bg-[#fff8e6] text-[#e09800] text-xs font-semibold rounded-full border border-[#fde9a0]">
                     {minRating}★ & up <button onClick={() => setMinRating(0)}><FiX size={11} /></button>
                   </span>
                 )}
                 {selVendors.map(vid => {
                   const v = allV.find(x => x.id === vid);
                   return v ? (
-                    <span key={vid} className="flex items-center gap-1.5 px-3 py-1 bg-orange-50 text-orange-700 text-xs font-semibold rounded-full border border-orange-200">
+                    <span key={vid} className="flex items-center gap-1.5 px-3 py-1 bg-[#fff8e6] text-[#e09800] text-xs font-semibold rounded-full border border-[#fde9a0]">
                       {v.name} <button onClick={() => toggleV(vid)}><FiX size={11} /></button>
                     </span>
                   ) : null;
                 })}
-                {inStock && <span className="flex items-center gap-1.5 px-3 py-1 bg-orange-50 text-orange-700 text-xs font-semibold rounded-full border border-orange-200">In Stock <button onClick={() => setInStock(false)}><FiX size={11} /></button></span>}
-                {onSale  && <span className="flex items-center gap-1.5 px-3 py-1 bg-orange-50 text-orange-700 text-xs font-semibold rounded-full border border-orange-200">On Sale <button onClick={() => setOnSale(false)}><FiX size={11} /></button></span>}
+                {inStock && <span className="flex items-center gap-1.5 px-3 py-1 bg-[#fff8e6] text-[#e09800] text-xs font-semibold rounded-full border border-[#fde9a0]">In Stock <button onClick={() => setInStock(false)}><FiX size={11} /></button></span>}
+                {onSale  && <span className="flex items-center gap-1.5 px-3 py-1 bg-[#fff8e6] text-[#e09800] text-xs font-semibold rounded-full border border-[#fde9a0]">On Sale <button onClick={() => setOnSale(false)}><FiX size={11} /></button></span>}
                 <button onClick={clearAll} className="text-xs font-bold text-gray-400 hover:text-red-500 transition-colors px-1">Clear all</button>
               </div>
             )}
@@ -331,7 +337,7 @@ export default function CategoryPage() {
               <div className="text-center py-24 bg-white rounded-2xl border border-gray-100">
                 <FiSearch size={36} className="text-gray-200 mx-auto mb-4" />
                 <p className="text-gray-500 font-semibold mb-2">No products match your filters.</p>
-                <button onClick={clearAll} className="text-sm text-orange-600 hover:underline font-semibold">Clear all filters</button>
+                <button onClick={clearAll} className="text-sm text-[#FFAC1C] hover:underline font-semibold">Clear all filters</button>
               </div>
             ) : view === 'grid' ? (
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
@@ -341,15 +347,15 @@ export default function CategoryPage() {
               <div className="space-y-3">
                 {shown.map(p => (
                   <Link key={p.id} to={`/product/${p.id}`}>
-                    <div className="flex items-center gap-4 p-4 bg-white border border-gray-100 rounded-2xl hover:shadow-md hover:border-orange-200 transition-all group">
+                    <div className="flex items-center gap-4 p-4 bg-white border border-gray-100 rounded-2xl hover:shadow-md hover:border-[#fde9a0] transition-all group">
                       <div className="w-20 h-20 rounded-xl overflow-hidden bg-gray-50 shrink-0">
                         <Img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[10px] font-bold text-orange-500 uppercase tracking-widest mb-0.5">{p.vendor}</p>
-                        <h3 className="font-semibold text-gray-900 text-sm clamp-1 group-hover:text-orange-600 transition-colors">{p.name}</h3>
+                        <p className="text-[10px] font-bold text-[#FFAC1C] uppercase tracking-widest mb-0.5">{p.vendor}</p>
+                        <h3 className="font-semibold text-gray-900 text-sm clamp-1 group-hover:text-[#FFAC1C] transition-colors">{p.name}</h3>
                         <div className="flex items-center gap-1 mt-1">
-                          {[1,2,3,4,5].map(s => <AiFillStar key={s} size={11} className={s <= Math.round(p.rating) ? 'text-amber-400' : 'text-gray-200'} />)}
+                          {[1,2,3,4,5].map(s => <AiFillStar key={s} size={11} className={s <= Math.round(p.rating) ? 'text-[#fcd34d]' : 'text-gray-200'} />)}
                           <span className="text-xs text-gray-400 ml-1">({p.reviews})</span>
                         </div>
                       </div>
@@ -367,8 +373,8 @@ export default function CategoryPage() {
             {hasMore && (
               <div className="flex justify-center mt-10">
                 <button onClick={() => setVisible(v => v + INITIAL)}
-                  className="px-10 py-3 border-2 border-orange-200 rounded-full text-sm font-bold text-orange-600 hover:bg-orange-600 hover:text-white hover:border-orange-600 transition-all">
-                  Load More ({all.length - visible} remaining)
+                  className="px-10 py-3 border-2 border-[#fde9a0] rounded-full text-sm font-bold text-[#FFAC1C] hover:bg-[#FFAC1C] hover:text-gray-900 hover:border-[#FFAC1C] transition-all">
+                  Load More ({filtered.length - visible} remaining)
                 </button>
               </div>
             )}

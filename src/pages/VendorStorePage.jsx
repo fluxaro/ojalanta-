@@ -61,7 +61,7 @@ export default function VendorStorePage() {
       <SharedNav />
 
       {/* ── COVER BANNER ── */}
-      <div className="relative h-56 md:h-72 overflow-hidden bg-orange-100">
+      <div className="relative h-56 md:h-72 overflow-hidden bg-[#fef3c7]">
         <Img src={vendor.cover || vendor.image} alt={vendor.name} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
       </div>
@@ -70,11 +70,11 @@ export default function VendorStorePage() {
 
         {/* ── STORE HEADER — logo overlays banner ── */}
         <div className="relative -mt-16 mb-8 z-10">
-          <div className="bg-white rounded-2xl border border-orange-100 shadow-lg p-6 md:p-8">
+          <div className="bg-white rounded-2xl border border-[#fef3c7] shadow-lg p-6 md:p-8">
             <div className="flex flex-col sm:flex-row items-start gap-6">
 
               {/* Logo overlapping banner */}
-              <div className="w-24 h-24 rounded-2xl bg-orange-50 border-4 border-white shadow-xl flex items-center justify-center text-orange-600 font-black text-2xl shrink-0 overflow-hidden -mt-14 ring-2 ring-orange-100">
+              <div className="w-24 h-24 rounded-2xl bg-[#fff8e6] border-4 border-white shadow-xl flex items-center justify-center text-[#FFAC1C] font-black text-2xl shrink-0 overflow-hidden -mt-14 ring-2 ring-[#FFAC1C]/20">
                 <Img src={vendor.image} alt={vendor.name} className="w-full h-full object-cover" />
               </div>
 
@@ -89,7 +89,7 @@ export default function VendorStorePage() {
                 </div>
                 <div className="flex items-center gap-1.5 mb-2">
                   {[1,2,3,4,5].map(s => (
-                    <FiStar key={s} size={13} className={s <= Math.round(vendor.rating) ? 'text-amber-400 fill-amber-400' : 'text-gray-200'} />
+                    <FiStar key={s} size={13} className={s <= Math.round(vendor.rating) ? 'text-[#fcd34d] fill-[#FFAC1C]/70' : 'text-gray-200'} />
                   ))}
                   <span className="text-sm font-bold text-gray-700 ml-1">{vendor.rating}</span>
                   <span className="text-sm text-gray-400">· {vendor.sales.toLocaleString()} sales</span>
@@ -105,8 +105,8 @@ export default function VendorStorePage() {
                   { Icon: FiStar,       value: vendor.rating,                  label: 'Rating'   },
                 ].map(({ Icon, value, label }) => (
                   <div key={label} className="text-center">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center mx-auto mb-1">
-                      <Icon size={16} className="text-orange-600" />
+                    <div className="w-10 h-10 rounded-xl bg-[#fff8e6] flex items-center justify-center mx-auto mb-1">
+                      <Icon size={16} className="text-[#FFAC1C]" />
                     </div>
                     <p className="text-base font-extrabold text-gray-900">{value}</p>
                     <p className="text-xs text-gray-400">{label}</p>
@@ -119,11 +119,11 @@ export default function VendorStorePage() {
 
         {/* ── BREADCRUMB ── */}
         <nav className="flex items-center gap-2 text-xs text-gray-400 mb-6">
-          <Link to="/" className="hover:text-orange-600 transition-colors flex items-center gap-1">
+          <Link to="/" className="hover:text-[#FFAC1C] transition-colors flex items-center gap-1">
             <FiArrowLeft size={12} /> Home
           </Link>
           <span>/</span>
-          <Link to="/vendors" className="hover:text-orange-600 transition-colors">Vendors</Link>
+          <Link to="/vendors" className="hover:text-[#FFAC1C] transition-colors">Vendors</Link>
           <span>/</span>
           <span className="text-gray-700 font-semibold">{vendor.name}</span>
         </nav>
@@ -134,8 +134,8 @@ export default function VendorStorePage() {
             <button key={cat} onClick={() => setActiveCategory(cat)}
               className={`px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all ${
                 activeCategory === cat
-                  ? 'bg-orange-600 text-white shadow-md shadow-orange-200'
-                  : 'bg-white text-gray-600 border border-gray-200 hover:border-orange-300 hover:text-orange-600'
+                  ? 'bg-[#FFAC1C] text-gray-900'
+                  : 'bg-white text-gray-600 border border-gray-200 hover:border-[#fcd34d] hover:text-[#FFAC1C]'
               }`}>
               {cat}
             </button>
@@ -146,26 +146,26 @@ export default function VendorStorePage() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
           <p className="text-sm text-gray-500">
             <span className="font-bold text-gray-900">{filtered.length}</span> products
-            {activeCategory !== 'All' && <span className="text-orange-600 font-semibold"> in {activeCategory}</span>}
+            {activeCategory !== 'All' && <span className="text-[#FFAC1C] font-semibold"> in {activeCategory}</span>}
           </p>
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <div className="relative flex-1 sm:w-52">
               <FiSearch size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
               <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search products..."
-                className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-orange-400 transition-colors bg-white" />
+                className="w-full pl-8 pr-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-[#FFAC1C] transition-colors bg-white" />
             </div>
             <select value={sort} onChange={e => setSort(e.target.value)}
-              className="px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-orange-400 bg-white text-gray-700">
+              className="px-3 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-[#FFAC1C] bg-white text-gray-700">
               <option value="default">Default</option>
               <option value="price-asc">Price ↑</option>
               <option value="price-desc">Price ↓</option>
               <option value="rating">Best Rated</option>
             </select>
             <div className="flex border border-gray-200 rounded-xl overflow-hidden">
-              <button onClick={() => setView('grid')} className={`p-2.5 transition-colors ${view === 'grid' ? 'bg-orange-600 text-white' : 'text-gray-400 hover:bg-gray-50'}`}>
+              <button onClick={() => setView('grid')} className={`p-2.5 transition-colors ${view === 'grid' ? 'bg-[#FFAC1C] text-gray-900' : 'text-gray-400 hover:bg-gray-50'}`}>
                 <FiGrid size={15} />
               </button>
-              <button onClick={() => setView('list')} className={`p-2.5 transition-colors ${view === 'list' ? 'bg-orange-600 text-white' : 'text-gray-400 hover:bg-gray-50'}`}>
+              <button onClick={() => setView('list')} className={`p-2.5 transition-colors ${view === 'list' ? 'bg-[#FFAC1C] text-gray-900' : 'text-gray-400 hover:bg-gray-50'}`}>
                 <FiList size={15} />
               </button>
             </div>
@@ -178,7 +178,7 @@ export default function VendorStorePage() {
             <FiSearch size={36} className="text-gray-200 mx-auto mb-4" />
             <p className="text-gray-500 font-medium">No products found.</p>
             <button onClick={() => { setSearch(''); setActiveCategory('All'); }}
-              className="mt-4 text-sm text-orange-600 hover:underline">Clear filters</button>
+              className="mt-4 text-sm text-[#FFAC1C] hover:underline">Clear filters</button>
           </div>
         ) : activeCategory !== 'All' ? (
           /* Single category — flat grid/list */
@@ -190,15 +190,15 @@ export default function VendorStorePage() {
             <div className="space-y-3 pb-16">
               {filtered.map(p => (
                 <Link key={p.id} to={`/product/${p.id}`}>
-                  <div className="flex items-center gap-4 p-4 bg-white border border-gray-100 rounded-2xl hover:shadow-md hover:border-orange-200 transition-all group">
+                  <div className="flex items-center gap-4 p-4 bg-white border border-gray-100 rounded-2xl hover:shadow-md hover:border-[#fde9a0] transition-all group">
                     <div className="w-20 h-20 rounded-xl overflow-hidden bg-gray-50 shrink-0">
                       <Img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs text-orange-500 font-bold mb-0.5">{p.category}</p>
-                      <h3 className="font-semibold text-gray-900 text-sm clamp-1 group-hover:text-orange-600 transition-colors">{p.name}</h3>
+                      <p className="text-xs text-[#FFAC1C] font-bold mb-0.5">{p.category}</p>
+                      <h3 className="font-semibold text-gray-900 text-sm clamp-1 group-hover:text-[#FFAC1C] transition-colors">{p.name}</h3>
                       <div className="flex items-center gap-1 mt-1">
-                        <FiStar size={11} className="text-amber-400 fill-amber-400" />
+                        <FiStar size={11} className="text-[#fcd34d] fill-[#FFAC1C]/70" />
                         <span className="text-xs text-gray-500">{p.rating} ({p.reviews})</span>
                       </div>
                     </div>
@@ -219,14 +219,14 @@ export default function VendorStorePage() {
                 {/* Section header */}
                 <div className="flex items-center justify-between mb-5">
                   <div className="flex items-center gap-3">
-                    <div className="w-1 h-6 rounded-full bg-orange-500" />
+                    <div className="w-1 h-6 rounded-full bg-[#FFAC1C]" />
                     <h2 className="text-lg font-extrabold text-gray-900">{category}</h2>
-                    <span className="text-xs font-bold text-orange-600 bg-orange-50 px-2.5 py-1 rounded-full">
+                    <span className="text-xs font-bold text-[#FFAC1C] bg-[#fff8e6] px-2.5 py-1 rounded-full">
                       {catProducts.length} items
                     </span>
                   </div>
                   <button onClick={() => setActiveCategory(category)}
-                    className="text-sm font-bold text-orange-600 hover:underline">
+                    className="text-sm font-bold text-[#FFAC1C] hover:underline">
                     View all →
                   </button>
                 </div>

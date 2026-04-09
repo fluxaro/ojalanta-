@@ -44,13 +44,13 @@ export default function CartPage() {
         <SharedNav />
         <main className="pt-16 pb-20 px-4 max-w-5xl mx-auto min-h-[60vh] flex items-center justify-center">
           <div className="text-center">
-            <div className="w-24 h-24 bg-orange-50 rounded-3xl flex items-center justify-center mx-auto mb-5">
-              <FiShoppingBag size={40} className="text-orange-600" />
+            <div className="w-24 h-24 bg-[#fff8e6] rounded-3xl flex items-center justify-center mx-auto mb-5">
+              <FiShoppingBag size={40} className="text-[#FFAC1C]" />
             </div>
             <h2 className="text-2xl font-extrabold text-gray-900 mb-2">{t('yourCart')}</h2>
             <p className="text-gray-400 mb-7 text-sm">{t('emptyCart')}</p>
             <Link to="/search"
-              className="inline-flex items-center gap-2 bg-orange-600 text-white px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-orange-700 transition-colors shadow-lg shadow-orange-200">
+              className="inline-flex items-center gap-2 bg-[#FFAC1C] text-gray-900 px-8 py-3.5 rounded-xl font-bold text-sm hover:bg-[#e09800] transition-colors">
               {t('continueShopping')} <FiArrowRight size={15} />
             </Link>
           </div>
@@ -68,7 +68,7 @@ export default function CartPage() {
 
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 py-5 text-sm text-gray-500">
-          <Link to="/" className="hover:text-orange-600 transition-colors">{t('home')}</Link>
+          <Link to="/" className="hover:text-[#FFAC1C] transition-colors">{t('home')}</Link>
           <FiChevronRight size={13} />
           <span className="text-gray-900 font-semibold">{t('yourCart')}</span>
         </nav>
@@ -95,9 +95,9 @@ export default function CartPage() {
                     className="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm"
                   >
                     {/* Vendor header */}
-                    <div className="flex items-center justify-between px-5 py-3.5 border-b border-orange-100 bg-orange-50/50">
+                    <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#fef3c7] bg-[#fff8e6]/50">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 font-black text-xs shrink-0">
+                        <div className="w-8 h-8 rounded-full bg-[#fef3c7] flex items-center justify-center text-[#FFAC1C] font-black text-xs shrink-0">
                           {vendor?.avatar || vName[0]}
                         </div>
                         <div className="flex items-center gap-1.5">
@@ -106,7 +106,7 @@ export default function CartPage() {
                         </div>
                       </div>
                       <Link to={`/vendor/${vendorId}`}
-                        className="text-xs font-bold text-orange-600 hover:underline">
+                        className="text-xs font-bold text-[#FFAC1C] hover:underline">
                         {t('visitStore')}
                       </Link>
                     </div>
@@ -127,7 +127,7 @@ export default function CartPage() {
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0 flex-1">
                                 <Link to={`/product/${item.id}`}>
-                                  <h3 className="font-bold text-gray-900 text-sm leading-snug hover:text-orange-600 transition-colors clamp-2 mb-1">
+                                  <h3 className="font-bold text-gray-900 text-sm leading-snug hover:text-[#FFAC1C] transition-colors clamp-2 mb-1">
                                     {item.name}
                                   </h3>
                                 </Link>
@@ -159,7 +159,7 @@ export default function CartPage() {
                                     <FiPlus size={12} />
                                   </button>
                                 </div>
-                                <button className="text-xs font-semibold text-orange-600 hover:underline">
+                                <button className="text-xs font-semibold text-[#FFAC1C] hover:underline">
                                   {t('saveForLater')}
                                 </button>
                               </div>
@@ -178,7 +178,7 @@ export default function CartPage() {
                     </div>
 
                     {/* Shipping method for this vendor */}
-                    <div className="px-5 py-4 bg-orange-50/40 border-t border-orange-100">
+                    <div className="px-5 py-4 bg-[#fff8e6]/40 border-t border-[#fef3c7]">
                       <p className="text-xs font-bold text-gray-600 mb-3">
                         {t('shippingMethodFor')} {vName.split(' ')[0]}
                       </p>
@@ -188,13 +188,13 @@ export default function CartPage() {
                           onClick={() => setShippingMethods(p => ({ ...p, [vendorId]: 'standard' }))}
                           className={`flex-1 flex items-center justify-between px-4 py-3 rounded-xl border-2 transition-all text-left ${
                             method === 'standard'
-                              ? 'border-orange-600 bg-orange-50'
+                              ? 'border-[#FFAC1C] bg-[#fff8e6]'
                               : 'border-gray-200 bg-white hover:border-gray-300'
                           }`}
                         >
                           <div className="flex items-center gap-2">
-                            <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${method === 'standard' ? 'border-orange-600' : 'border-gray-300'}`}>
-                              {method === 'standard' && <div className="w-2 h-2 rounded-full bg-orange-600" />}
+                            <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${method === 'standard' ? 'border-[#FFAC1C]' : 'border-gray-300'}`}>
+                              {method === 'standard' && <div className="w-2 h-2 rounded-full bg-[#FFAC1C]" />}
                             </div>
                             <div>
                               <p className="text-xs font-bold text-gray-800">{t('standardShipping')}</p>
@@ -209,13 +209,13 @@ export default function CartPage() {
                           onClick={() => setShippingMethods(p => ({ ...p, [vendorId]: 'express' }))}
                           className={`flex-1 flex items-center justify-between px-4 py-3 rounded-xl border-2 transition-all text-left ${
                             method === 'express'
-                              ? 'border-orange-600 bg-orange-50'
+                              ? 'border-[#FFAC1C] bg-[#fff8e6]'
                               : 'border-gray-200 bg-white hover:border-gray-300'
                           }`}
                         >
                           <div className="flex items-center gap-2">
-                            <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${method === 'express' ? 'border-orange-600' : 'border-gray-300'}`}>
-                              {method === 'express' && <div className="w-2 h-2 rounded-full bg-orange-600" />}
+                            <div className={`w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${method === 'express' ? 'border-[#FFAC1C]' : 'border-gray-300'}`}>
+                              {method === 'express' && <div className="w-2 h-2 rounded-full bg-[#FFAC1C]" />}
                             </div>
                             <div>
                               <p className="text-xs font-bold text-gray-800">{t('expressShipping')}</p>
@@ -233,7 +233,7 @@ export default function CartPage() {
 
             {/* Continue shopping */}
             <Link to="/search"
-              className="flex items-center justify-center gap-2 h-12 border-2 border-dashed border-gray-200 rounded-2xl text-sm font-semibold text-gray-400 hover:text-orange-600 hover:border-orange-600 transition-colors">
+              className="flex items-center justify-center gap-2 h-12 border-2 border-dashed border-gray-200 rounded-2xl text-sm font-semibold text-gray-400 hover:text-[#FFAC1C] hover:border-[#FFAC1C] transition-colors">
               ← {t('continueShopping')}
             </Link>
           </div>
@@ -253,7 +253,7 @@ export default function CartPage() {
                 <div>
                   <div className="flex items-center justify-between mb-2">
                     <p className="text-xs font-bold text-gray-700">{t('deliveryAddress')}</p>
-                    <button className="text-xs font-bold text-orange-600 hover:underline">{t('change')}</button>
+                    <button className="text-xs font-bold text-[#FFAC1C] hover:underline">{t('change')}</button>
                   </div>
                   <div className="flex items-start gap-2 bg-gray-50 rounded-xl p-3">
                     <FiMapPin size={14} className="text-gray-400 mt-0.5 shrink-0" />
@@ -278,12 +278,12 @@ export default function CartPage() {
                       onChange={e => setCoupon(e.target.value)}
                       placeholder={t('enterCode')}
                       disabled={couponApplied}
-                      className="flex-1 px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-orange-600 transition-colors bg-gray-50 disabled:opacity-60"
+                      className="flex-1 px-3 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-[#FFAC1C] transition-colors bg-gray-50 disabled:opacity-60"
                     />
                     <button
                       onClick={handleCoupon}
                       disabled={couponApplied}
-                      className="px-4 py-2.5 bg-orange-600 text-white text-xs font-bold rounded-xl hover:bg-orange-700 transition-colors disabled:opacity-50"
+                      className="px-4 py-2.5 bg-[#FFAC1C] text-gray-900 text-xs font-bold rounded-xl hover:bg-[#e09800] transition-colors disabled:opacity-50"
                     >
                       {couponApplied ? '✓' : t('apply')}
                     </button>
@@ -324,7 +324,7 @@ export default function CartPage() {
                 {/* CTA */}
                 <button
                   onClick={() => navigate('/login')}
-                  className="w-full bg-orange-600 text-white py-4 rounded-xl font-extrabold text-sm hover:bg-orange-700 transition-all shadow-lg shadow-orange-200 active:scale-[0.98] flex items-center justify-center gap-2 group"
+                  className="w-full bg-[#FFAC1C] text-gray-900 py-4 rounded-xl font-extrabold text-sm hover:bg-[#e09800] transition-all active:scale-[0.98] flex items-center justify-center gap-2 group"
                 >
                   {t('checkout')}
                 </button>

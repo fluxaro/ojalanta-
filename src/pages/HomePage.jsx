@@ -25,7 +25,7 @@ const categoryIcons = {
   'Sports':        { Icon: MdOutlineFitnessCenter,color: '#059669', bg: '#ecfdf5' },
   'Books':         { Icon: MdOutlineMenuBook,     color: '#0369a1', bg: '#f0f9ff' },
   'Watches':       { Icon: MdOutlineWatch,        color: '#374151', bg: '#f9fafb' },
-  'Food & Drinks': { Icon: MdOutlineCoffee,       color: '#b45309', bg: '#fffbeb' },
+  'Food & Drinks': { Icon: MdOutlineCoffee,       color: '#e09800', bg: '#fffbeb' },
 };
 
 const mockBestSellers = mockProducts.filter(p => p.badge === 'Best Seller').slice(0, 8);
@@ -55,11 +55,11 @@ function SectionHeader({ eyebrow, title, href }) {
   return (
     <div className="flex items-end justify-between mb-8">
       <div>
-        {eyebrow && <p className="text-xs font-semibold text-orange-600 uppercase tracking-widest mb-1.5">{eyebrow}</p>}
+        {eyebrow && <p className="text-xs font-semibold text-[#FFAC1C] uppercase tracking-widest mb-1.5">{eyebrow}</p>}
         <h2 className="text-2xl font-bold text-gray-900">{title}</h2>
       </div>
       {href && (
-        <Link to={href} className="flex items-center gap-1 text-sm font-medium text-orange-600 hover:underline underline-offset-2 shrink-0">
+        <Link to={href} className="flex items-center gap-1 text-sm font-medium text-[#FFAC1C] hover:underline underline-offset-2 shrink-0">
           View All <FiArrowRight size={14} />
         </Link>
       )}
@@ -98,35 +98,35 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid md:grid-cols-2 gap-8 items-center py-12 md:py-16">
             <div>
-              <p className="text-orange-600 text-xs font-bold uppercase tracking-[0.25em] mb-4 flex items-center gap-2">
-                <span className="w-8 h-px bg-orange-600" /> {t('tagline')}
+              <p className="text-[#FFAC1C] text-xs font-bold uppercase tracking-[0.25em] mb-4 flex items-center gap-2">
+                <span className="w-8 h-px bg-[#FFAC1C]" /> {t('tagline')}
               </p>
               <h1 className="text-[40px] md:text-[52px] font-extrabold text-gray-900 leading-[1.08] tracking-tight mb-4">
                 {t('heroTitle1')}<br />
-                <span className="text-orange-600">{t('heroTitle2')}</span><br />
+                <span className="text-[#FFAC1C]">{t('heroTitle2')}</span><br />
                 {t('heroTitle3')}
               </h1>
               <p className="text-gray-500 text-base leading-relaxed mb-8 max-w-md">{t('heroDesc')}</p>
               <div className="flex flex-wrap gap-3">
                 <Link to="/search">
-                  <button className="flex items-center gap-2 px-7 py-3.5 bg-orange-600 text-white rounded-xl text-sm font-bold hover:bg-orange-700 transition-all shadow-lg shadow-orange-200 active:scale-[0.98]">
+                  <button className="flex items-center gap-2 px-7 py-3.5 bg-[#FFAC1C] text-gray-900 rounded-xl text-sm font-bold hover:bg-[#e09800] transition-all active:scale-[0.98]">
                     {t('shopNow')} <FiArrowRight size={15} />
                   </button>
                 </Link>
                 <Link to="/vendors">
-                  <button className="px-7 py-3.5 border-2 border-orange-600 text-orange-600 rounded-xl text-sm font-bold hover:bg-orange-600 hover:text-white transition-all active:scale-[0.98]">
+                  <button className="px-7 py-3.5 border-2 border-[#FFAC1C] text-[#FFAC1C] rounded-xl text-sm font-bold hover:bg-[#FFAC1C] hover:text-gray-900 transition-all active:scale-[0.98]">
                     {t('browseVendors')}
                   </button>
                 </Link>
               </div>
-              <div className="flex gap-8 mt-10 pt-8 border-t border-orange-100">
+              <div className="flex gap-8 mt-10 pt-8 border-t border-[#fef3c7]">
                 {[
                   { n: '50K+',   lKey: 'products'    },
                   { n: '2,400+', lKey: 'vendors'     },
                   { n: '180K+',  lKey: 'happyBuyers' },
                 ].map(s => (
                   <div key={s.lKey}>
-                    <p className="text-xl font-extrabold text-orange-600">{s.n}</p>
+                    <p className="text-xl font-extrabold text-[#FFAC1C]">{s.n}</p>
                     <p className="text-xs text-gray-400 mt-0.5">{t(s.lKey)}</p>
                   </div>
                 ))}
@@ -173,8 +173,8 @@ export default function HomePage() {
               { TrustIcon: FiStar,      titleKey: 'support',        descKey: 'supportDesc'        },
             ].map(({ TrustIcon, titleKey, descKey }) => (
               <div key={titleKey} className="flex items-center gap-3 py-1">
-                <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center shrink-0">
-                  <TrustIcon size={18} className="text-orange-600" />
+                <div className="w-10 h-10 rounded-xl bg-[#fff8e6] flex items-center justify-center shrink-0">
+                  <TrustIcon size={18} className="text-[#FFAC1C]" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-gray-800">{t(titleKey)}</p>
@@ -192,7 +192,7 @@ export default function HomePage() {
           <div className="flex items-center justify-between mb-6">
             <div className="flex items-center gap-4">
               <h2 className="text-xl font-extrabold text-gray-900">{t('flashDeals')}</h2>
-              <div className="flex items-center gap-1.5 bg-orange-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">
+              <div className="flex items-center gap-1.5 bg-[#FFAC1C] text-gray-900 px-3 py-1.5 rounded-lg text-xs font-bold">
                 <FiClock size={12} />
                 {t('dealsEndsIn')}:
                 <span className="font-extrabold ml-1">
@@ -200,7 +200,7 @@ export default function HomePage() {
                 </span>
               </div>
             </div>
-            <Link to="/search" className="flex items-center gap-1 text-sm font-semibold text-orange-600 hover:underline">
+            <Link to="/search" className="flex items-center gap-1 text-sm font-semibold text-[#FFAC1C] hover:underline">
               {t('viewAll')} <FiArrowRight size={14} />
             </Link>
           </div>
@@ -269,14 +269,14 @@ export default function HomePage() {
       <section className="py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid md:grid-cols-2 gap-5">
-            <div className="bg-orange-600 rounded-2xl px-8 py-10 flex flex-col justify-between min-h-[200px]">
+            <div className="bg-[#FFAC1C] rounded-2xl px-8 py-10 flex flex-col justify-between min-h-[200px]">
               <div>
                 <h3 className="text-2xl font-extrabold text-white mb-2">{t('becomeVendor')}</h3>
-                <p className="text-orange-200 text-sm leading-relaxed max-w-xs">{t('becomeVendorDesc')}</p>
+                <p className="text-gray-800 text-sm leading-relaxed max-w-xs">{t('becomeVendorDesc')}</p>
               </div>
               <div className="flex gap-3 mt-6">
                 <Link to="/login">
-                  <button className="px-5 py-2.5 bg-white text-orange-600 rounded-xl text-sm font-bold hover:bg-gray-100 transition-colors">
+                  <button className="px-5 py-2.5 bg-white text-[#FFAC1C] rounded-xl text-sm font-bold hover:bg-gray-100 transition-colors">
                     {t('registerNow')}
                   </button>
                 </Link>
@@ -287,17 +287,17 @@ export default function HomePage() {
             </div>
             <div className="bg-white border border-gray-100 rounded-2xl px-8 py-10 flex flex-col justify-between min-h-[200px] shadow-sm">
               <div>
-                <div className="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center mb-4">
-                  <FiStar size={18} className="text-orange-600" />
+                <div className="w-10 h-10 rounded-xl bg-[#fff8e6] flex items-center justify-center mb-4">
+                  <FiStar size={18} className="text-[#FFAC1C]" />
                 </div>
                 <h3 className="text-xl font-extrabold text-gray-900 mb-2">{t('subscribeNewsletter')}</h3>
                 <p className="text-gray-500 text-sm">{t('subscribeDesc')}</p>
               </div>
               <form className="flex gap-2 mt-6" onSubmit={e => e.preventDefault()}>
                 <input type="email" placeholder={t('emailPlaceholder')}
-                  className="flex-1 px-4 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-orange-600 transition-colors bg-gray-50" />
+                  className="flex-1 px-4 py-2.5 text-sm border border-gray-200 rounded-xl focus:outline-none focus:border-[#FFAC1C] transition-colors bg-gray-50" />
                 <button type="submit"
-                  className="px-5 py-2.5 bg-orange-600 text-white text-sm font-bold rounded-xl hover:bg-orange-700 transition-colors shrink-0">
+                  className="px-5 py-2.5 bg-[#FFAC1C] text-gray-900 text-sm font-bold rounded-xl hover:bg-[#e09800] transition-colors shrink-0">
                   {t('subscribe')}
                 </button>
               </form>
